@@ -5,6 +5,10 @@
 // reliable paid-free-tier pipe instead of public Overpass mirrors).
 // ============================================================
 
+import { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES } from "./ukData";
+
+export { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES };
+
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://spinplate-com.vercel.app"
 ).replace(/\/$/, "");
@@ -1321,6 +1325,37 @@ export const OCCASION_SEO = {
 // Builds click-worthy, length-checked <title> (<= ~60 chars) and
 // <meta name="description"> (120-160 chars) using real live Geoapify counts
 // and top cuisines when available — never invents fake numbers.
+export function getLocationShortLabel(city) {
+  if (city?.country === "UK") return "UK";
+  return city?.state || "";
+}
+
+export function getCountryName(city) {
+  if (city?.country === "UK") return "United Kingdom";
+  return "United States";
+}
+
+export function getCountryHref(city) {
+  if (city?.country === "UK") return "/uk";
+  return "/us";
+}
+
+export function getCityRegionName(city) {
+  if (city?.country === "UK") return UK_REGION_NAMES[city.region] || city.region;
+  return STATE_NAMES[city?.state] || city?.state || "";
+}
+
+export function getCityRegionHref(city) {
+  if (city?.country === "UK") return `/uk/${city.region}`;
+  return `/state/${city.state.toLowerCase()}`;
+}
+
+export function getCityOccasionHref(city, occasion) {
+  const occasionSlug = typeof occasion === "string" ? occasion : occasion.slug;
+  if (city?.country === "UK") return `/uk/${city.slug}/${occasionSlug}`;
+  return `/${city.slug}/${occasionSlug}`;
+}
+
 export function buildSeoMeta(city, occasion, stats) {
   const seo = OCCASION_SEO[occasion.slug] || {
     title: occasion.name,
@@ -1329,10 +1364,11 @@ export function buildSeoMeta(city, occasion, stats) {
   };
   const count = stats?.count || 0;
   const cuisines = (stats?.topCuisines || []).slice(0, 2);
+  const placeTag = getLocationShortLabel(city);
 
   let title = count > 0
-    ? `${seo.title} in ${city.name}, ${city.state} (${count} Mapped)`
-    : `${seo.title} in ${city.name}, ${city.state} — SpinPlate`;
+    ? `${seo.title} in ${city.name}, ${placeTag} (${count} Mapped)`
+    : `${seo.title} in ${city.name}, ${placeTag} — SpinPlate`;
   if (title.length > 62) {
     title = count > 0
       ? `${seo.title} in ${city.name} (${count}) | SpinPlate`
@@ -1348,9 +1384,9 @@ export function buildSeoMeta(city, occasion, stats) {
         : occasion.extraFilter === "outdoorOnly"
         ? "Filter outdoor seating"
         : "Filter open now";
-    description = `Explore ${count} real ${seo.noun} near ${city.name}, ${city.state}${cuisineBit}. ${extraFilterBit} or distance & spin one pick instantly.`;
+    description = `Explore ${count} real ${seo.noun} near ${city.name}, ${placeTag}${cuisineBit}. ${extraFilterBit} or distance & spin one pick instantly.`;
   } else {
-    description = `Find real ${seo.noun} near ${city.name}, ${city.state} from live map data. Filter open now or distance, browse nearby picks, and spin one spot.`;
+    description = `Find real ${seo.noun} near ${city.name}, ${placeTag} from live map data. Filter open now or distance, browse nearby picks, and spin one spot.`;
   }
 
   if (description.length > 160) {
@@ -1419,7 +1455,7 @@ function getStandardFaqs(city, occasion) {
 // object — always fully resolved before it's ever returned from
 // getStaticProps, so it stays JSON-serializable.
 function getLongTailFaq(city, occasion) {
-  if (city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
+  if (city.country !== "UK" && city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
     return FLAGSHIP_FAQ[occasion.slug][city.slug];
   }
   const template = GENERIC_FAQ_TEMPLATE[occasion.slug];
@@ -1438,6 +1474,9 @@ export function getFaqs(city, occasion) {
 // see buildAreaStatSentence in geoapify.js, called from getStaticProps).
 export function getCityNote(city, occasion) {
   if (!city.flagship) return null;
+  if (city.country === "UK") {
+    return UK_CITY_NOTES[occasion.slug]?.[city.slug] || null;
+  }
   return CITY_NOTES[occasion.slug]?.[city.slug] || null;
 }
 
@@ -1526,4 +1565,82 @@ export function getStateBySlug(stateSlug) {
 
 export function getAllStates() {
   return getAllStateSlugs().map((slug) => getStateBySlug(slug)).filter(Boolean);
+}
+
+// ---------- Multi-country & UK region helpers ----------
+export const ALL_CITIES = [
+  ...CITIES.map((c) => ({ ...c, country: "US" })),
+  ...UK_CITIES,
+];
+
+export const COUNTRIES = [
+  {
+    code: "US",
+    slug: "us",
+    name: "United States",
+    shortName: "US",
+    flag: "🇺🇸",
+    href: "/us",
+    regionLabel: "50 states",
+    cityCount: CITIES.length,
+    accent: "#C1553A",
+    accentText: "#E8977F",
+    blurb: "All 50 states, flagship city guides, and 21 mid-sized food towns.",
+  },
+  {
+    code: "UK",
+    slug: "uk",
+    name: "United Kingdom",
+    shortName: "UK",
+    flag: "🇬🇧",
+    href: "/uk",
+    regionLabel: "12 regions",
+    cityCount: UK_CITIES.length,
+    accent: "#3A7D7C",
+    accentText: "#8AD1CF",
+    blurb: "England, Scotland, Wales, and Northern Ireland — from Bristol to Edinburgh.",
+  },
+];
+
+export function getUkCityBySlug(slug) {
+  return UK_CITIES.find((c) => c.slug === slug);
+}
+
+export function getAllUkCityOccasionPaths() {
+  const paths = [];
+  UK_CITIES.forEach((city) => {
+    OCCASIONS.forEach((occasion) => {
+      paths.push({ city: city.slug, occasion: occasion.slug });
+    });
+  });
+  return paths;
+}
+
+export function getUkCitiesByRegion(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  return UK_CITIES
+    .filter((c) => c.region === slug)
+    .sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)));
+}
+
+export function getAllUkRegionSlugs() {
+  return Object.keys(UK_REGION_NAMES);
+}
+
+export function getUkRegionBySlug(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  const cities = getUkCitiesByRegion(slug);
+  if (!cities.length) return null;
+  const primary = cities[0];
+  return {
+    slug,
+    name: UK_REGION_NAMES[slug],
+    country: "UK",
+    city: primary,
+    cities,
+  };
+}
+
+export function getAllUkRegions() {
+  return getAllUkRegionSlugs().map((slug) => getUkRegionBySlug(slug)).filter(Boolean);
 }

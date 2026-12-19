@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SITE_HOST } from "./data";
+import { SITE_HOST, getCityOccasionHref, getLocationShortLabel } from "./data";
 
 const OCCASION_EMOJI = {
   brunch: "🥐",
@@ -115,7 +115,7 @@ function drawShareImage({ venue, city, occasion, poolSize, accent }) {
 
     ctx.font = "600 30px monospace";
     ctx.fillStyle = "rgba(247,240,228,0.75)";
-    ctx.fillText(`${occasion.name.toUpperCase()} · ${city.name.toUpperCase()}, ${city.state}`, 72, 270);
+    ctx.fillText(`${occasion.name.toUpperCase()} · ${city.name.toUpperCase()}, ${getLocationShortLabel(city)}`, 72, 270);
 
     ctx.font = "700 80px Georgia, serif";
     ctx.fillStyle = "#F7F0E4";
@@ -161,7 +161,7 @@ function drawChallengeImage({ venue, city, occasion, poolSize, accent }) {
 
     ctx.font = "600 32px monospace";
     ctx.fillStyle = "rgba(247,240,228,0.75)";
-    ctx.fillText(`${occasion.name.toUpperCase()} · ${city.name.toUpperCase()}, ${city.state}`, 72, 230);
+    ctx.fillText(`${occasion.name.toUpperCase()} · ${city.name.toUpperCase()}, ${getLocationShortLabel(city)}`, 72, 230);
 
     ctx.font = "700 46px Georgia, serif";
     ctx.fillStyle = "rgba(247,240,228,0.9)";
@@ -225,7 +225,7 @@ export default function ShareChallenge({ venue, city, occasion, poolSize, accent
 
   async function handleChallenge() {
     setChallengeState("working");
-    const url = `${window.location.origin}/${city.slug}/${occasion.slug}?challenge=1`;
+    const url = `${window.location.origin}${getCityOccasionHref(city, occasion)}?challenge=1`;
     const text = `I got ${venue.name} for ${occasion.name.toLowerCase()} in ${city.name}. Think you can beat it?`;
 
     try {

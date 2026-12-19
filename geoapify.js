@@ -213,8 +213,8 @@ function hashString(s) {
 }
 
 const STAT_TEMPLATES = [
-  ({ count, label, radiusKm, city }) =>
-    `${count} ${label} ${count === 1 ? "is" : "are"} currently mapped within ${radiusKm}km of downtown ${city}.`,
+  ({ count, label, radiusKm, city, centerPhrase }) =>
+    `${count} ${label} ${count === 1 ? "is" : "are"} currently mapped within ${radiusKm}km of ${centerPhrase} ${city}.`,
   ({ count, label, radiusKm, city }) =>
     `${city} has ${count} mapped ${label} within ${radiusKm}km.`,
   ({ count, label, radiusKm, city }) =>
@@ -224,6 +224,7 @@ const STAT_TEMPLATES = [
 export function buildStatSentence(city, occasion, stats, nounOverride) {
   const label = nounOverride || occasion.name.toLowerCase();
   const radiusKm = occasion.radiusMeters / 1000;
+  const centerPhrase = city.country === "UK" ? "central" : "downtown";
 
   if (!stats || stats.count === 0) {
     return `SpinPlate pulls live ${label} from OpenStreetMap around ${city.name} — spin to see what's actually mapped nearby.`;
@@ -235,6 +236,7 @@ export function buildStatSentence(city, occasion, stats, nounOverride) {
     label,
     radiusKm,
     city: city.name,
+    centerPhrase,
   });
 
   if (stats.outdoorPct > 0) {

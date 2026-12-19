@@ -106,15 +106,16 @@ export default function CityOccasionPage({ city, occasion, areaNote, stats, samp
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "SpinPlate", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "United States", item: `${SITE_URL}/us` },
       {
         "@type": "ListItem",
-        position: 2,
+        position: 3,
         name: stateName,
         item: `${SITE_URL}/state/${city.state.toLowerCase()}`,
       },
       {
         "@type": "ListItem",
-        position: 3,
+        position: 4,
         name: `${seo.title} in ${city.name}`,
         item: canonicalUrl,
       },
@@ -167,9 +168,9 @@ export default function CityOccasionPage({ city, occasion, areaNote, stats, samp
         )}
       </Head>
 
-      <div className="mb-5 flex items-center gap-3 text-sm font-medium text-cream/60">
-        <Link href="/" className="hover:text-gold">
-          All cities
+      <div className="mb-5 flex flex-wrap items-center gap-3 text-sm font-medium text-cream/60">
+        <Link href="/us" className="hover:text-gold">
+          United States
         </Link>
         <span className="text-cream/30">/</span>
         <Link href={`/state/${city.state.toLowerCase()}`} className="hover:text-gold">

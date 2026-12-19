@@ -11,6 +11,14 @@ export default function Header() {
             SpinPlate
           </span>
         </Link>
+        <nav aria-label="Countries" className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-cream/70">
+          <Link href="/us" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
+            US
+          </Link>
+          <Link href="/uk" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
+            UK
+          </Link>
+        </nav>
       </div>
     </header>
   );

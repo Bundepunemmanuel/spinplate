@@ -76,7 +76,8 @@ export default function StateHubPage({ state }) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "SpinPlate", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name, item: canonicalUrl },
+      { "@type": "ListItem", position: 2, name: "United States", item: `${SITE_URL}/us` },
+      { "@type": "ListItem", position: 3, name, item: canonicalUrl },
     ],
   };
 
@@ -101,9 +102,15 @@ export default function StateHubPage({ state }) {
         />
       </Head>
 
-      <Link href="/" className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-cream/60 hover:text-gold">
-        ← All states
-      </Link>
+      <div className="mb-5 flex items-center gap-3 text-sm font-medium text-cream/60">
+        <Link href="/" className="hover:text-gold">
+          SpinPlate
+        </Link>
+        <span className="text-cream/30">/</span>
+        <Link href="/us" className="hover:text-gold">
+          United States
+        </Link>
+      </div>
 
       <div
         className="mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wide"
