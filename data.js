@@ -7,8 +7,27 @@
 
 import { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES } from "./ukData";
 import { CA_CITIES, CA_CITY_NOTES, CA_REGION_NAMES } from "./caData";
+import { AU_CITIES, AU_CITY_NOTES, AU_REGION_NAMES } from "./auData";
+import { IE_CITIES, IE_CITY_NOTES, IE_REGION_NAMES } from "./ieData";
+import { NZ_CITIES, NZ_CITY_NOTES, NZ_REGION_NAMES } from "./nzData";
 
-export { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES, CA_CITIES, CA_CITY_NOTES, CA_REGION_NAMES };
+export {
+  UK_CITIES,
+  UK_CITY_NOTES,
+  UK_REGION_NAMES,
+  CA_CITIES,
+  CA_CITY_NOTES,
+  CA_REGION_NAMES,
+  AU_CITIES,
+  AU_CITY_NOTES,
+  AU_REGION_NAMES,
+  IE_CITIES,
+  IE_CITY_NOTES,
+  IE_REGION_NAMES,
+  NZ_CITIES,
+  NZ_CITY_NOTES,
+  NZ_REGION_NAMES,
+};
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://spinplate-com.vercel.app"
@@ -1330,9 +1349,40 @@ const UK_OCCASION_SEO_OVERRIDES = {
   "happy-hour": { title: "Pubs & Happy Hour Bars", noun: "pubs and early-evening bars", shortNoun: "happy hour" },
 };
 
+const AU_OCCASION_SEO_OVERRIDES = {
+  coffee: { title: "Cafes & Coffee Shops", noun: "cafes and coffee shops", shortNoun: "coffee" },
+  "food-trucks": { title: "Street Food & Quick Bites", noun: "street-food and takeaway spots", shortNoun: "street food" },
+  "patio-outdoor": { title: "Beer Gardens & Outdoor Dining", noun: "beer gardens and outdoor dining spots", shortNoun: "outdoor dining" },
+  bars: { title: "Pubs & Bars", noun: "pubs and bars", shortNoun: "pubs" },
+  "happy-hour": { title: "Pubs & Happy Hour Bars", noun: "pubs and happy-hour bars", shortNoun: "happy hour" },
+};
+
+const IE_OCCASION_SEO_OVERRIDES = {
+  coffee: { title: "Cafes & Coffee Shops", noun: "cafes and coffee shops", shortNoun: "coffee" },
+  "food-trucks": { title: "Street Food & Quick Bites", noun: "street-food and takeaway spots", shortNoun: "street food" },
+  "patio-outdoor": { title: "Beer Gardens & Outdoor Dining", noun: "beer gardens and outdoor dining spots", shortNoun: "outdoor dining" },
+  bars: { title: "Pubs & Bars", noun: "pubs and bars", shortNoun: "pubs" },
+  "happy-hour": { title: "Pubs & Early Evening Drinks", noun: "pubs and lively bars", shortNoun: "evening drinks" },
+};
+
+const NZ_OCCASION_SEO_OVERRIDES = {
+  coffee: { title: "Cafes & Coffee Shops", noun: "cafes and coffee shops", shortNoun: "coffee" },
+  "food-trucks": { title: "Street Food & Quick Bites", noun: "street-food and takeaway spots", shortNoun: "street food" },
+  "patio-outdoor": { title: "Outdoor Dining & Beer Gardens", noun: "outdoor dining spots and beer gardens", shortNoun: "outdoor dining" },
+  bars: { title: "Bars & Pubs", noun: "bars and pubs", shortNoun: "bars" },
+};
+
+const COUNTRY_OCCASION_SEO_OVERRIDES = {
+  UK: UK_OCCASION_SEO_OVERRIDES,
+  AU: AU_OCCASION_SEO_OVERRIDES,
+  IE: IE_OCCASION_SEO_OVERRIDES,
+  NZ: NZ_OCCASION_SEO_OVERRIDES,
+};
+
 export function getOccasionSeo(city, occasion) {
-  if (city?.country === "UK" && UK_OCCASION_SEO_OVERRIDES[occasion.slug]) {
-    return UK_OCCASION_SEO_OVERRIDES[occasion.slug];
+  const countryOverrides = COUNTRY_OCCASION_SEO_OVERRIDES[city?.country];
+  if (countryOverrides && countryOverrides[occasion.slug]) {
+    return countryOverrides[occasion.slug];
   }
   return (
     OCCASION_SEO[occasion.slug] || {
@@ -1361,33 +1411,52 @@ function stableHash(str) {
 // Builds click-worthy, length-checked <title> (<= ~60 chars) and
 // <meta name="description"> (120-160 chars) using real live Geoapify counts
 // and top cuisines when available — never invents fake numbers.
+export function getCenterWord(city) {
+  return ["UK", "AU", "IE", "NZ"].includes(city?.country) ? "central" : "downtown";
+}
+
 export function getLocationShortLabel(city) {
   if (city?.country === "UK") return "UK";
   if (city?.country === "CA") return city.province || "CA";
+  if (city?.country === "AU") return city.state || "AU";
+  if (city?.country === "IE") return "IE";
+  if (city?.country === "NZ") return "NZ";
   return city?.state || "";
 }
 
 export function getCountryName(city) {
   if (city?.country === "UK") return "United Kingdom";
   if (city?.country === "CA") return "Canada";
+  if (city?.country === "AU") return "Australia";
+  if (city?.country === "IE") return "Ireland";
+  if (city?.country === "NZ") return "New Zealand";
   return "United States";
 }
 
 export function getCountryHref(city) {
   if (city?.country === "UK") return "/uk";
   if (city?.country === "CA") return "/ca";
+  if (city?.country === "AU") return "/au";
+  if (city?.country === "IE") return "/ie";
+  if (city?.country === "NZ") return "/nz";
   return "/us";
 }
 
 export function getCityRegionName(city) {
   if (city?.country === "UK") return UK_REGION_NAMES[city.region] || city.region;
   if (city?.country === "CA") return CA_REGION_NAMES[city.region] || city.region;
+  if (city?.country === "AU") return AU_REGION_NAMES[city.region] || city.region;
+  if (city?.country === "IE") return IE_REGION_NAMES[city.region] || city.region;
+  if (city?.country === "NZ") return NZ_REGION_NAMES[city.region] || city.region;
   return STATE_NAMES[city?.state] || city?.state || "";
 }
 
 export function getCityRegionHref(city) {
   if (city?.country === "UK") return `/uk/${city.region}`;
   if (city?.country === "CA") return `/ca/${city.region}`;
+  if (city?.country === "AU") return `/au/${city.region}`;
+  if (city?.country === "IE") return `/ie/${city.region}`;
+  if (city?.country === "NZ") return `/nz/${city.region}`;
   return `/state/${city.state.toLowerCase()}`;
 }
 
@@ -1395,6 +1464,9 @@ export function getCityOccasionHref(city, occasion) {
   const occasionSlug = typeof occasion === "string" ? occasion : occasion.slug;
   if (city?.country === "UK") return `/uk/${city.slug}/${occasionSlug}`;
   if (city?.country === "CA") return `/ca/${city.slug}/${occasionSlug}`;
+  if (city?.country === "AU") return `/au/${city.slug}/${occasionSlug}`;
+  if (city?.country === "IE") return `/ie/${city.slug}/${occasionSlug}`;
+  if (city?.country === "NZ") return `/nz/${city.slug}/${occasionSlug}`;
   return `/${city.slug}/${occasionSlug}`;
 }
 
@@ -1433,12 +1505,17 @@ export function buildSeoMeta(city, occasion, stats) {
         ? "Filter outdoor seating"
         : "Filter open now";
     description = `Explore ${countLabel} real ${seo.noun} near ${city.name}, ${placeTag}${detailBit}. ${extraFilterBit} or distance & spin one pick instantly.`;
+    if (description.length > 160) {
+      description = `Explore ${countLabel} real ${seo.noun} near ${city.name}, ${placeTag}${detailBit}. ${extraFilterBit} & spin one pick.`;
+    }
   } else {
     description = `Find real ${seo.noun} near ${city.name}, ${placeTag} from live map data. Filter open now or distance, browse nearby picks, and spin one spot.`;
   }
 
   if (description.length > 160) {
-    description = `${description.slice(0, 157).trimEnd()}…`;
+    const sliced = description.slice(0, 157);
+    const lastSpace = sliced.lastIndexOf(" ");
+    description = `${(lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).trimEnd()}…`;
   }
 
   return { title, description, seo };
@@ -1468,7 +1545,7 @@ function getStandardFaqs(city, occasion, stats) {
   const seo = getOccasionSeo(city, occasion);
   const radiusKm = occasion.radiusMeters / 1000;
   const h = stableHash(`${city.slug}:${occasion.slug}`);
-  const centerWord = city.country === "UK" ? "central" : "downtown";
+  const centerWord = getCenterWord(city);
   const countLabel = stats?.capped ? "100+" : String(stats?.count || 0);
   const hoods = stats?.topNeighborhoods || [];
   const hoodLine =
@@ -1514,7 +1591,8 @@ function getStandardFaqs(city, occasion, stats) {
 }
 
 function getLongTailFaq(city, occasion) {
-  if (city.country !== "UK" && city.country !== "CA" && city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
+  const isUs = !city.country || city.country === "US";
+  if (isUs && city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
     return FLAGSHIP_FAQ[occasion.slug][city.slug];
   }
   const template = GENERIC_FAQ_TEMPLATE[occasion.slug];
@@ -1535,6 +1613,15 @@ export function getCityNote(city, occasion) {
   }
   if (city.country === "CA") {
     return CA_CITY_NOTES[occasion.slug]?.[city.slug] || null;
+  }
+  if (city.country === "AU") {
+    return AU_CITY_NOTES[occasion.slug]?.[city.slug] || null;
+  }
+  if (city.country === "IE") {
+    return IE_CITY_NOTES[occasion.slug]?.[city.slug] || null;
+  }
+  if (city.country === "NZ") {
+    return NZ_CITY_NOTES[occasion.slug]?.[city.slug] || null;
   }
   return CITY_NOTES[occasion.slug]?.[city.slug] || null;
 }
@@ -1680,6 +1767,9 @@ export const ALL_CITIES = [
   ...CITIES.map((c) => ({ ...c, country: "US" })),
   ...UK_CITIES,
   ...CA_CITIES,
+  ...AU_CITIES,
+  ...IE_CITIES,
+  ...NZ_CITIES,
 ];
 
 export const COUNTRIES = [
@@ -1721,6 +1811,45 @@ export const COUNTRIES = [
     accent: "#B0423A",
     accentText: "#EB9088",
     blurb: "Coast to coast — Toronto, Vancouver, Montreal, Halifax, and Whitehorse.",
+  },
+  {
+    code: "AU",
+    slug: "au",
+    name: "Australia",
+    shortName: "Australia",
+    flag: "🇦🇺",
+    href: "/au",
+    regionLabel: "8 states & territories",
+    cityCount: AU_CITIES.length,
+    accent: "#2E6F8C",
+    accentText: "#82C2DE",
+    blurb: "Sydney, Melbourne, Brisbane, Perth, Adelaide, Hobart & Darwin.",
+  },
+  {
+    code: "IE",
+    slug: "ie",
+    name: "Ireland",
+    shortName: "Ireland",
+    flag: "🇮🇪",
+    href: "/ie",
+    regionLabel: "4 provinces",
+    cityCount: IE_CITIES.length,
+    accent: "#3B7A57",
+    accentText: "#8FD1AC",
+    blurb: "Dublin, Cork, Galway, Kilkenny & more across all four provinces.",
+  },
+  {
+    code: "NZ",
+    slug: "nz",
+    name: "New Zealand",
+    shortName: "NZ",
+    flag: "🇳🇿",
+    href: "/nz",
+    regionLabel: "10 regions",
+    cityCount: NZ_CITIES.length,
+    accent: "#497A64",
+    accentText: "#94C4AE",
+    blurb: "Auckland, Wellington, Christchurch, Queenstown & regional favourites.",
   },
 ];
 
@@ -1809,3 +1938,136 @@ export function getCaRegionBySlug(regionSlug) {
 export function getAllCaRegions() {
   return getAllCaRegionSlugs().map((slug) => getCaRegionBySlug(slug)).filter(Boolean);
 }
+
+// ---------- Australia helpers ----------
+export function getAuCityBySlug(slug) {
+  return AU_CITIES.find((c) => c.slug === slug);
+}
+
+export function getAllAuCityOccasionPaths() {
+  const paths = [];
+  AU_CITIES.forEach((city) => {
+    OCCASIONS.forEach((occasion) => {
+      paths.push({ city: city.slug, occasion: occasion.slug });
+    });
+  });
+  return paths;
+}
+
+export function getAuCitiesByRegion(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  return AU_CITIES
+    .filter((c) => c.region === slug)
+    .sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)));
+}
+
+export function getAllAuRegionSlugs() {
+  return Object.keys(AU_REGION_NAMES);
+}
+
+export function getAuRegionBySlug(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  const cities = getAuCitiesByRegion(slug);
+  if (!cities.length) return null;
+  const primary = cities[0];
+  return {
+    slug,
+    name: AU_REGION_NAMES[slug],
+    country: "AU",
+    city: primary,
+    cities,
+  };
+}
+
+export function getAllAuRegions() {
+  return getAllAuRegionSlugs().map((slug) => getAuRegionBySlug(slug)).filter(Boolean);
+}
+
+// ---------- Ireland helpers ----------
+export function getIeCityBySlug(slug) {
+  return IE_CITIES.find((c) => c.slug === slug);
+}
+
+export function getAllIeCityOccasionPaths() {
+  const paths = [];
+  IE_CITIES.forEach((city) => {
+    OCCASIONS.forEach((occasion) => {
+      paths.push({ city: city.slug, occasion: occasion.slug });
+    });
+  });
+  return paths;
+}
+
+export function getIeCitiesByRegion(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  return IE_CITIES
+    .filter((c) => c.region === slug)
+    .sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)));
+}
+
+export function getAllIeRegionSlugs() {
+  return Object.keys(IE_REGION_NAMES);
+}
+
+export function getIeRegionBySlug(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  const cities = getIeCitiesByRegion(slug);
+  if (!cities.length) return null;
+  const primary = cities[0];
+  return {
+    slug,
+    name: IE_REGION_NAMES[slug],
+    country: "IE",
+    city: primary,
+    cities,
+  };
+}
+
+export function getAllIeRegions() {
+  return getAllIeRegionSlugs().map((slug) => getIeRegionBySlug(slug)).filter(Boolean);
+}
+
+// ---------- New Zealand helpers ----------
+export function getNzCityBySlug(slug) {
+  return NZ_CITIES.find((c) => c.slug === slug);
+}
+
+export function getAllNzCityOccasionPaths() {
+  const paths = [];
+  NZ_CITIES.forEach((city) => {
+    OCCASIONS.forEach((occasion) => {
+      paths.push({ city: city.slug, occasion: occasion.slug });
+    });
+  });
+  return paths;
+}
+
+export function getNzCitiesByRegion(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  return NZ_CITIES
+    .filter((c) => c.region === slug)
+    .sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)));
+}
+
+export function getAllNzRegionSlugs() {
+  return Object.keys(NZ_REGION_NAMES);
+}
+
+export function getNzRegionBySlug(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  const cities = getNzCitiesByRegion(slug);
+  if (!cities.length) return null;
+  const primary = cities[0];
+  return {
+    slug,
+    name: NZ_REGION_NAMES[slug],
+    country: "NZ",
+    city: primary,
+    cities,
+  };
+}
+
+export function getAllNzRegions() {
+  return getAllNzRegionSlugs().map((slug) => getNzRegionBySlug(slug)).filter(Boolean);
+}
+

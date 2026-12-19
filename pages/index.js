@@ -3,18 +3,17 @@ import Link from "next/link";
 import { useState, useMemo } from "react";
 import {
   ALL_CITIES,
-  CA_REGION_NAMES,
   COUNTRIES,
   SITE_URL,
-  STATE_NAMES,
-  UK_REGION_NAMES,
+  getCityRegionHref,
+  getCityRegionName,
+  getCountryName,
   getLocationShortLabel,
   withAlpha,
 } from "../data";
 
 const HOME_TITLE = "SpinPlate — Pick a Restaurant Nearby Without Scrolling";
-const HOME_DESCRIPTION =
-  "Can't decide where to eat? Pick a country, explore 136 cities across the US, UK & Canada, filter open now or distance, and spin one real nearby spot.";
+const HOME_DESCRIPTION = `Can't decide where to eat? Explore ${ALL_CITIES.length} cities across 6 countries (US, UK, CA, AU, IE, NZ), filter open now, and spin one real spot.`;
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -22,38 +21,29 @@ export default function Home() {
   const q = query.trim().toLowerCase();
   const isSearching = q.length > 0;
 
-  // Featured picks spanning all three countries (2 US + 2 UK + 2 CA = balanced 2x3 grid).
+  // Featured picks spanning all six countries (1 flagship each = balanced 2x3 grid).
   const featuredPicks = useMemo(
-    () => [
-      ...ALL_CITIES.filter((c) => c.country === "US" && c.flagship).slice(0, 2),
-      ...ALL_CITIES.filter((c) => c.country === "UK" && c.flagship).slice(0, 2),
-      ...ALL_CITIES.filter((c) => c.country === "CA" && c.flagship).slice(0, 2),
-    ],
+    () =>
+      ["US", "UK", "CA", "AU", "IE", "NZ"]
+        .map((code) => ALL_CITIES.find((c) => c.country === code && c.flagship))
+        .filter(Boolean),
     []
   );
 
-  // Global search across all 136 cities (US + UK + CA), states, regions, and provinces.
+  // Global search across all 183 cities, states, provinces, counties, regions, and countries.
   const searchResults = useMemo(() => {
     if (!isSearching) return [];
     return ALL_CITIES.filter((c) => {
-      const regionName =
-        c.country === "UK"
-          ? (UK_REGION_NAMES[c.region] || "").toLowerCase()
-          : c.country === "CA"
-          ? (CA_REGION_NAMES[c.region] || "").toLowerCase()
-          : (STATE_NAMES[c.state] || "").toLowerCase();
-      const countryText =
-        c.country === "UK"
-          ? "united kingdom uk britain"
-          : c.country === "CA"
-          ? "canada ca"
-          : "united states us usa";
+      const regionName = getCityRegionName(c).toLowerCase();
+      const countryName = getCountryName(c).toLowerCase();
       return (
         c.name.toLowerCase().includes(q) ||
         (c.state || "").toLowerCase().includes(q) ||
         (c.province || "").toLowerCase().includes(q) ||
+        (c.county || "").toLowerCase().includes(q) ||
         regionName.includes(q) ||
-        countryText.includes(q)
+        countryName.includes(q) ||
+        c.country.toLowerCase() === q
       );
     }).sort((a, b) => a.name.localeCompare(b.name));
   }, [q, isSearching]);
@@ -139,7 +129,7 @@ export default function Home() {
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder={`Search ${ALL_CITIES.length} cities across the US, UK & Canada…`}
+        placeholder={`Search ${ALL_CITIES.length} cities across 6 countries…`}
         className="mb-8 w-full rounded-2xl bg-wine2 px-4 py-3 text-sm text-cream placeholder-cream/40 outline-none ring-1 ring-transparent focus:ring-gold/50"
       />
 
@@ -150,18 +140,8 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {searchResults.map((city) => {
-              const href =
-                city.country === "UK"
-                  ? `/uk/${city.region}#${city.slug}`
-                  : city.country === "CA"
-                  ? `/ca/${city.region}#${city.slug}`
-                  : `/state/${city.state.toLowerCase()}#${city.slug}`;
-              const subLabel =
-                city.country === "UK"
-                  ? `${UK_REGION_NAMES[city.region]} · UK`
-                  : city.country === "CA"
-                  ? `${city.province} · CA`
-                  : `${city.state} · US`;
+              const href = `${getCityRegionHref(city)}#${city.slug}`;
+              const subLabel = `${getCityRegionName(city)} · ${city.country}`;
               return (
                 <Link
                   key={`${city.country}-${city.slug}`}
@@ -182,7 +162,7 @@ export default function Home() {
           </div>
           {searchResults.length === 0 && (
             <div className="rounded-2xl bg-wine2 px-4 py-6 text-center text-sm text-cream/60">
-              No cities match "{query}" — try a different city, state, province, or UK region.
+              No cities match "{query}" — try a city, state, province, county, or country name.
             </div>
           )}
         </>
@@ -231,16 +211,11 @@ export default function Home() {
             <div className="text-xs font-semibold uppercase tracking-wide text-cream/50">
               Featured cities
             </div>
-            <div className="text-xs text-cream/40">US, UK &amp; Canada flagship guides</div>
+            <div className="text-xs text-cream/40">One flagship guide per country</div>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {featuredPicks.map((city) => {
-              const href =
-                city.country === "UK"
-                  ? `/uk/${city.region}#${city.slug}`
-                  : city.country === "CA"
-                  ? `/ca/${city.region}#${city.slug}`
-                  : `/state/${city.state.toLowerCase()}#${city.slug}`;
+              const href = `${getCityRegionHref(city)}#${city.slug}`;
               return (
                 <Link
                   key={`${city.country}-${city.slug}`}

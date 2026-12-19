@@ -57,7 +57,7 @@ const NOISY_CUISINE_TOKENS = new Set([
 ]);
 
 const CHAIN_NAME_REGEX =
-  /\b(mcdonald'?s|burger king|subway|kfc|wendy'?s|taco bell|domino'?s|pizza hut|starbucks|dunkin'?|tim hortons|popeyes|chipotle|greggs|nando'?s|five guys|panera|panda express|sonic drive-in|arby'?s|jack in the box|dairy queen|jimmy john'?s|papa john'?s|costa coffee|pret a manger|caffe nero|wetherspoon|sainsbury'?s|tesco)\b/i;
+  /\b(mcdonald'?s|burger king|subway|kfc|wendy'?s|taco bell|domino'?s|pizza hut|starbucks|dunkin'?|tim hortons|popeyes|chipotle|greggs|nando'?s|five guys|panera|panda express|sonic drive-in|arby'?s|jack in the box|dairy queen|jimmy john'?s|papa john'?s|costa coffee|pret a manger|caffe nero|wetherspoon|sainsbury'?s|tesco|hungry jack'?s|red rooster|oporto|zambrero|guzman y gomez|gloria jean'?s|muffin break|supermac'?s|insomnia coffee|hell pizza|burgerfuel|st pierre'?s)\b/i;
 
 const DATE_NIGHT_CUISINES = /italian|french|japanese|steak|seafood|bistro|wine|tapas|mediterranean|thai|indian|korean|spanish|greek|vietnamese|sushi|oyster|argentinian|brazilian|lebanese|persian/i;
 const QUICK_OR_CASUAL_CUISINES = /burger|fast[_\s]food|sandwich|kebab|chicken|hot[_\s]dog|donut|doughnut|wings/i;
@@ -116,6 +116,13 @@ function extractNeighborhood(p) {
   if (typeof candidate !== "string") return null;
   const trimmed = candidate.trim();
   if (!trimmed || trimmed.length > 40) return null;
+  if (
+    /\b(ward|electoral|census|tract|precinct|division)\b/i.test(trimmed) ||
+    /\bED\b/.test(trimmed) ||
+    /\b(19|20)\d{2}\b/.test(trimmed)
+  ) {
+    return null;
+  }
   return trimmed;
 }
 
@@ -404,7 +411,7 @@ const STAT_TEMPLATES = [
 export function buildStatSentence(city, occasion, stats, nounOverride) {
   const label = nounOverride || occasion.name.toLowerCase();
   const radiusKm = occasion.radiusMeters / 1000;
-  const centerPhrase = city.country === "UK" ? "central" : "downtown";
+  const centerPhrase = ["UK", "AU", "IE", "NZ"].includes(city.country) ? "central" : "downtown";
 
   if (!stats || stats.count === 0) {
     return `SpinPlate pulls live ${label} from OpenStreetMap around ${city.name} — spin to see what's currently mapped nearby.`;

@@ -5,6 +5,12 @@ import {
   getAllUkRegionSlugs,
   getAllCaCityOccasionPaths,
   getAllCaRegionSlugs,
+  getAllAuCityOccasionPaths,
+  getAllAuRegionSlugs,
+  getAllIeCityOccasionPaths,
+  getAllIeRegionSlugs,
+  getAllNzCityOccasionPaths,
+  getAllNzRegionSlugs,
   SITE_URL,
 } from "../data";
 
@@ -15,6 +21,12 @@ function generateSitemap({
   ukRegionSlugs,
   caCityOccasionPaths,
   caRegionSlugs,
+  auCityOccasionPaths,
+  auRegionSlugs,
+  ieCityOccasionPaths,
+  ieRegionSlugs,
+  nzCityOccasionPaths,
+  nzRegionSlugs,
   lastmod,
 }) {
   const urls = [
@@ -22,12 +34,21 @@ function generateSitemap({
     { path: "us", priority: "0.95" },
     { path: "uk", priority: "0.95" },
     { path: "ca", priority: "0.95" },
+    { path: "au", priority: "0.95" },
+    { path: "ie", priority: "0.95" },
+    { path: "nz", priority: "0.95" },
     ...usStateSlugs.map((s) => ({ path: `state/${s}`, priority: "0.8" })),
     ...ukRegionSlugs.map((r) => ({ path: `uk/${r}`, priority: "0.8" })),
     ...caRegionSlugs.map((r) => ({ path: `ca/${r}`, priority: "0.8" })),
+    ...auRegionSlugs.map((r) => ({ path: `au/${r}`, priority: "0.8" })),
+    ...ieRegionSlugs.map((r) => ({ path: `ie/${r}`, priority: "0.8" })),
+    ...nzRegionSlugs.map((r) => ({ path: `nz/${r}`, priority: "0.8" })),
     ...usCityOccasionPaths.map((p) => ({ path: `${p.city}/${p.occasion}`, priority: "0.9" })),
     ...ukCityOccasionPaths.map((p) => ({ path: `uk/${p.city}/${p.occasion}`, priority: "0.9" })),
     ...caCityOccasionPaths.map((p) => ({ path: `ca/${p.city}/${p.occasion}`, priority: "0.9" })),
+    ...auCityOccasionPaths.map((p) => ({ path: `au/${p.city}/${p.occasion}`, priority: "0.9" })),
+    ...ieCityOccasionPaths.map((p) => ({ path: `ie/${p.city}/${p.occasion}`, priority: "0.9" })),
+    ...nzCityOccasionPaths.map((p) => ({ path: `nz/${p.city}/${p.occasion}`, priority: "0.9" })),
   ]
     .map(
       ({ path, priority }) => `  <url>
@@ -54,6 +75,12 @@ export async function getServerSideProps({ res }) {
     ukRegionSlugs: getAllUkRegionSlugs(),
     caCityOccasionPaths: getAllCaCityOccasionPaths(),
     caRegionSlugs: getAllCaRegionSlugs(),
+    auCityOccasionPaths: getAllAuCityOccasionPaths(),
+    auRegionSlugs: getAllAuRegionSlugs(),
+    ieCityOccasionPaths: getAllIeCityOccasionPaths(),
+    ieRegionSlugs: getAllIeRegionSlugs(),
+    nzCityOccasionPaths: getAllNzCityOccasionPaths(),
+    nzRegionSlugs: getAllNzRegionSlugs(),
     lastmod,
   });
   res.setHeader("Content-Type", "text/xml; charset=utf-8");

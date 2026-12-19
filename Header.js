@@ -11,15 +11,24 @@ export default function Header() {
             SpinPlate
           </span>
         </Link>
-        <nav aria-label="Countries" className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-cream/70">
-          <Link href="/us" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
+        <nav aria-label="Countries" className="flex flex-wrap items-center justify-end gap-1 text-[11px] font-semibold uppercase tracking-wide text-cream/70 sm:gap-2 sm:text-xs">
+          <Link href="/us" className="rounded-full px-2 py-1 transition-colors hover:bg-wine2 hover:text-gold sm:px-2.5">
             US
           </Link>
-          <Link href="/uk" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
+          <Link href="/uk" className="rounded-full px-2 py-1 transition-colors hover:bg-wine2 hover:text-gold sm:px-2.5">
             UK
           </Link>
-          <Link href="/ca" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
+          <Link href="/ca" className="rounded-full px-2 py-1 transition-colors hover:bg-wine2 hover:text-gold sm:px-2.5">
             CA
+          </Link>
+          <Link href="/au" className="rounded-full px-2 py-1 transition-colors hover:bg-wine2 hover:text-gold sm:px-2.5">
+            AU
+          </Link>
+          <Link href="/ie" className="rounded-full px-2 py-1 transition-colors hover:bg-wine2 hover:text-gold sm:px-2.5">
+            IE
+          </Link>
+          <Link href="/nz" className="rounded-full px-2 py-1 transition-colors hover:bg-wine2 hover:text-gold sm:px-2.5">
+            NZ
           </Link>
         </nav>
       </div>

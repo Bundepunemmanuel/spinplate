@@ -1,0 +1,287 @@
+// ============================================================
+// SpinPlate New Zealand data module
+// 10 regions, 12 cities (4 flagship with hand-written local
+// notes across all 13 occasions). Backed by Geoapify Places
+// API (OpenStreetMap data).
+// ============================================================
+
+export const NZ_REGION_NAMES = {
+  auckland: "Auckland",
+  wellington: "Wellington",
+  canterbury: "Canterbury",
+  otago: "Otago",
+  waikato: "Waikato",
+  "bay-of-plenty": "Bay of Plenty",
+  "hawkes-bay": "Hawke's Bay",
+  taranaki: "Taranaki",
+  "nelson-tasman": "Nelson & Tasman",
+  "manawatu-whanganui": "Manawatū-Whanganui",
+};
+
+export const NZ_CITIES = [
+  // ---------- Flagship New Zealand cities (4) ----------
+  {
+    slug: "auckland",
+    name: "Auckland",
+    regionCode: "AUK",
+    region: "auckland",
+    country: "NZ",
+    lat: -36.8485,
+    lng: 174.7633,
+    timezone: "Pacific/Auckland",
+    blurb: "Britomart laneways, Ponsonby Road dining, Viaduct patios, and bold Pacific flavours.",
+    accent: "#2E6D8C",
+    accentText: "#82C0DE",
+    flagship: true,
+  },
+  {
+    slug: "wellington",
+    name: "Wellington",
+    regionCode: "WGN",
+    region: "wellington",
+    country: "NZ",
+    lat: -41.2865,
+    lng: 174.7762,
+    timezone: "Pacific/Auckland",
+    blurb: "Cuba Street cafes, craft beer capital taprooms, and compact waterfront dining.",
+    accent: "#8C683B",
+    accentText: "#D4B185",
+    flagship: true,
+  },
+  {
+    slug: "christchurch",
+    name: "Christchurch",
+    regionCode: "CHC",
+    region: "canterbury",
+    country: "NZ",
+    lat: -43.5321,
+    lng: 172.6362,
+    timezone: "Pacific/Auckland",
+    blurb: "The Terrace riverside bars, New Regent Street bistros, and lively market halls.",
+    accent: "#497A64",
+    accentText: "#94C4AE",
+    flagship: true,
+  },
+  {
+    slug: "queenstown",
+    name: "Queenstown",
+    regionCode: "QTN",
+    region: "otago",
+    country: "NZ",
+    lat: -45.0312,
+    lng: 168.6626,
+    timezone: "Pacific/Auckland",
+    blurb: "Lakefront dining, cosy alpine bars, burger institutions, and vibrant night spots.",
+    accent: "#48628C",
+    accentText: "#96B0D9",
+    flagship: true,
+  },
+
+  // ---------- Otago (1 more) ----------
+  {
+    slug: "dunedin",
+    name: "Dunedin",
+    regionCode: "DUD",
+    region: "otago",
+    country: "NZ",
+    lat: -45.8788,
+    lng: 170.5028,
+    timezone: "Pacific/Auckland",
+    blurb: "Octagon pubs, independent student-town cafes, and heritage stone-street eateries.",
+    accent: "#5D5487",
+    accentText: "#A8A0D4",
+    flagship: false,
+  },
+
+  // ---------- Waikato (1) ----------
+  {
+    slug: "hamilton",
+    name: "Hamilton",
+    regionCode: "WKO",
+    region: "waikato",
+    country: "NZ",
+    lat: -37.787,
+    lng: 175.2793,
+    timezone: "Pacific/Auckland",
+    blurb: "Victoria Street cafes, Waikato River patios, and relaxed craft taprooms.",
+    accent: "#3D736B",
+    accentText: "#89BFBA",
+    flagship: false,
+  },
+
+  // ---------- Bay of Plenty (2) ----------
+  {
+    slug: "tauranga",
+    name: "Tauranga",
+    regionCode: "BOP",
+    region: "bay-of-plenty",
+    country: "NZ",
+    lat: -37.6878,
+    lng: 176.1651,
+    timezone: "Pacific/Auckland",
+    blurb: "The Strand waterfront dining, sunny Bay cafes, and casual coastal breweries.",
+    accent: "#2E7A72",
+    accentText: "#7BC7BF",
+    flagship: false,
+  },
+  {
+    slug: "rotorua",
+    name: "Rotorua",
+    regionCode: "BOP",
+    region: "bay-of-plenty",
+    country: "NZ",
+    lat: -38.1368,
+    lng: 176.2497,
+    timezone: "Pacific/Auckland",
+    blurb: "Eat Streat covered dining, lakefront cafes, and welcoming post-adventure pubs.",
+    accent: "#9E5838",
+    accentText: "#E09A7B",
+    flagship: false,
+  },
+
+  // ---------- Hawke's Bay (1) ----------
+  {
+    slug: "napier",
+    name: "Napier",
+    regionCode: "HKB",
+    region: "hawkes-bay",
+    country: "NZ",
+    lat: -39.4928,
+    lng: 176.912,
+    timezone: "Pacific/Auckland",
+    blurb: "Art Deco town cafes, wine-country bistros, and sunny coastal courtyard bars.",
+    accent: "#944B4B",
+    accentText: "#D99191",
+    flagship: false,
+  },
+
+  // ---------- Taranaki (1) ----------
+  {
+    slug: "new-plymouth",
+    name: "New Plymouth",
+    regionCode: "TKI",
+    region: "taranaki",
+    country: "NZ",
+    lat: -39.0556,
+    lng: 174.0752,
+    timezone: "Pacific/Auckland",
+    blurb: "West End espresso, coastal walkway brunch, and creative small-city dining.",
+    accent: "#467085",
+    accentText: "#92BBD0",
+    flagship: false,
+  },
+
+  // ---------- Nelson & Tasman (1) ----------
+  {
+    slug: "nelson",
+    name: "Nelson",
+    regionCode: "NSN",
+    region: "nelson-tasman",
+    country: "NZ",
+    lat: -41.2706,
+    lng: 173.284,
+    timezone: "Pacific/Auckland",
+    blurb: "Top-of-the-South seafood, sunny craft breweries, and market-fresh cafes.",
+    accent: "#597A46",
+    accentText: "#A4C491",
+    flagship: false,
+  },
+
+  // ---------- Manawatū-Whanganui (1) ----------
+  {
+    slug: "palmerston-north",
+    name: "Palmerston North",
+    regionCode: "MWT",
+    region: "manawatu-whanganui",
+    country: "NZ",
+    lat: -40.3523,
+    lng: 175.6082,
+    timezone: "Pacific/Auckland",
+    blurb: "The Square cafes, lively student-town eateries, and friendly Manawatū pubs.",
+    accent: "#7D6A3B",
+    accentText: "#C7B485",
+    flagship: false,
+  },
+];
+
+// Hand-written local notes for the 4 flagship New Zealand cities across all 13 occasions.
+export const NZ_CITY_NOTES = {
+  brunch: {
+    auckland: "Auckland brunch clusters along Ponsonby Road, Britomart, and Parnell — strong flat whites and fresh seasonal plates fill seats early on weekends.",
+    wellington: "Wellington takes weekend brunch seriously across Cuba Street, Mount Victoria, and the waterfront with zero shortage of indie roasters.",
+    christchurch: "Christchurch's rebuilt centre shines for brunch around Riverside Market, New Regent Street, and Cashel Street.",
+    queenstown: "Queenstown brunch wakes up early around the lakefront and Shotover Street — great fuel before a mountain or lake day.",
+  },
+  "date-night": {
+    auckland: "Auckland date nights centre on Britomart, Viaduct Harbour, and Ponsonby Road, blending intimate bistros with harbour views.",
+    wellington: "Wellington keeps evening dining wonderfully walkable across Courtenay Place side lanes, Hannahs Laneway, and Cuba Street.",
+    christchurch: "Christchurch's Terrace and New Regent Street pair stylish riverfront rooms with cosy cocktail stops minutes apart.",
+    queenstown: "Queenstown packs atmospheric alpine wine bars and lake-view dining rooms right into the compact town centre.",
+  },
+  coffee: {
+    auckland: "Auckland specialty coffee runs strong across Commercial Bay, K' Road, and Ponsonby — many cafes wind down mid-afternoon.",
+    wellington: "Wellington is widely considered New Zealand's coffee capital — Cuba Street, Willis Street, and tiny central roasteries pack every block.",
+    christchurch: "Christchurch supports a vibrant wave of independent roasters across the CBD, High Street, and Riverside Market.",
+    queenstown: "Queenstown counters brisk alpine mornings with dependable indie espresso bars tucked along town-centre lanes.",
+  },
+  "food-trucks": {
+    auckland: "Auckland quick bites blend market food halls, street-food stalls, and fast-casual Asian counters around the CBD and waterfront.",
+    wellington: "Wellington excels at street food around Left Bank, Hannahs Laneway, and compact CBD lunch counters.",
+    christchurch: "Christchurch's Riverside Market and Little High Eatery bring dozens of independent quick-bite kitchens together indoors.",
+    queenstown: "Queenstown quick bites centre on Shotover Street, Beach Street, and casual lakefront kiosks — queues can stretch at peak times.",
+  },
+  "happy-hour": {
+    auckland: "Auckland early-evening drinks gather around Viaduct Harbour, Britomart, and K' Road right after work.",
+    wellington: "Wellington happy hour packs Cuba Street bars, waterfront decks, and craft-beer pubs before dinner kicks off.",
+    christchurch: "Christchurch's Terrace overlooking the Avon River buzzes early on sunny afternoons and Friday evenings.",
+    queenstown: "Queenstown after-adventure drinks fill lakefront bars and cosy central pubs as soon as lifts and trails wrap up.",
+  },
+  lunch: {
+    auckland: "Auckland weekday lunches move quickly around Britomart, Commercial Bay, and Queen Street — tighten to 1km to stay on foot.",
+    wellington: "Wellington's compact CBD makes weekday lunch effortless: sushi, ramen, bakeries, and sit-down cafes sit steps apart.",
+    christchurch: "Christchurch's Riverside Market and Cashel Street turn a quick lunch break into a huge choice of independent bowls and bites.",
+    queenstown: "Queenstown lunch stays lively along the lakefront, Mall, and Shotover Street with plenty of casual grab-and-go options.",
+  },
+  "late-night": {
+    auckland: "Auckland late-night food centres on K' Road, Queen Street, and the Viaduct — toggle 'stays open late' to skip early closers.",
+    wellington: "Wellington keeps late-night snacks and pubs running along Courtenay Place and Cuba Street, especially on weekends.",
+    christchurch: "Christchurch late options concentrate around the Terrace and central lanes after 10pm — check the late-night toggle midweek.",
+    queenstown: "Queenstown punches above its size for late-night burgers, pizza, and lively pubs around the compact town centre.",
+  },
+  "family-dinner": {
+    auckland: "Auckland family dinners work smoothly along the waterfront, Ponsonby edges, and relaxed pizzerias outside late-night strips.",
+    wellington: "Wellington's casual noodle spots, pizza rooms, and roomy waterfront eateries make mixed-age meals low-stress.",
+    christchurch: "Christchurch's Little High Eatery, Riverside Market, and relaxed central bistros handle families effortlessly.",
+    queenstown: "Queenstown keeps family dining cheerful with casual burger spots, pizzerias, and lakefront restaurants welcoming all ages.",
+  },
+  "patio-outdoor": {
+    auckland: "Auckland makes sunny outdoor dining easy across Viaduct Harbour, Britomart courtyards, and Ponsonby street tables.",
+    wellington: "Wellington's sheltered waterfront decks and Cuba Street patios fill instantly the moment the wind drops and sun comes out.",
+    christchurch: "Christchurch's riverfront Terrace and courtyard pubs shine on bright Canterbury afternoons.",
+    queenstown: "Queenstown's lakefront patios and alpine beer gardens offer some of the most scenic outdoor tables anywhere.",
+  },
+  bars: {
+    auckland: "Auckland mixes sleek waterfront bars, Britomart cocktail lounges, and lively K' Road hangouts within a short hop.",
+    wellington: "Wellington is packed with independent craft-beer pubs, moody cocktail dens, and classic corner bars along Courtenay Place and Cuba.",
+    christchurch: "Christchurch pairs polished riverfront bars on the Terrace with quirky heritage spots along New Regent Street.",
+    queenstown: "Queenstown bars range from fireplace alpine pubs to late-night cocktail rooms all packed inside a few walkable blocks.",
+  },
+  "dessert-ice-cream": {
+    auckland: "Auckland dessert spots span artisan gelato bars, waterfront scoop windows, and late-night CBD sweet cafes.",
+    wellington: "Wellington satisfies sweet cravings with boutique gelato, chocolate bars, and late-night Cuba Street dessert windows.",
+    christchurch: "Christchurch pairs classic New Regent Street gelato with handmade sweets and riverside ice cream stops.",
+    queenstown: "Queenstown's lakefront fudge, gelato, and cookie counters are a classic evening stroll ritual.",
+  },
+  bakeries: {
+    auckland: "Auckland bakeries span French patisseries, sourdough specialists, and classic Kiwi pie shops across the inner city.",
+    wellington: "Wellington morning bakes shine around Leeds Street, Cuba Street, and independent CBD bread counters.",
+    christchurch: "Christchurch supports top-notch sourdough bakeries and pastry counters around Riverside Market and the central city.",
+    queenstown: "Queenstown's early-opening bakeries turn out flaky croissants and hearty savoury pies before morning trips.",
+  },
+  breweries: {
+    auckland: "Auckland's craft beer scene spreads from central brewpubs into nearby inner-suburb taprooms — widen to 5km+ for more choice.",
+    wellington: "Wellington is New Zealand's craft beer heartland, with acclaimed taprooms and brewpubs clustered tightly around the CBD.",
+    christchurch: "Christchurch pairs central taprooms with laid-back Canterbury breweries just outside the core.",
+    queenstown: "Queenstown's brewpubs and taprooms pour fresh South Island craft beer right near the lake and town centre.",
+  },
+};
