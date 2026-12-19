@@ -3,6 +3,8 @@ import {
   getAllStateSlugs,
   getAllUkCityOccasionPaths,
   getAllUkRegionSlugs,
+  getAllCaCityOccasionPaths,
+  getAllCaRegionSlugs,
   SITE_URL,
 } from "../data";
 
@@ -11,16 +13,21 @@ function generateSitemap({
   usStateSlugs,
   ukCityOccasionPaths,
   ukRegionSlugs,
+  caCityOccasionPaths,
+  caRegionSlugs,
   lastmod,
 }) {
   const urls = [
     { path: "", priority: "1.0" },
     { path: "us", priority: "0.95" },
     { path: "uk", priority: "0.95" },
+    { path: "ca", priority: "0.95" },
     ...usStateSlugs.map((s) => ({ path: `state/${s}`, priority: "0.8" })),
     ...ukRegionSlugs.map((r) => ({ path: `uk/${r}`, priority: "0.8" })),
+    ...caRegionSlugs.map((r) => ({ path: `ca/${r}`, priority: "0.8" })),
     ...usCityOccasionPaths.map((p) => ({ path: `${p.city}/${p.occasion}`, priority: "0.9" })),
     ...ukCityOccasionPaths.map((p) => ({ path: `uk/${p.city}/${p.occasion}`, priority: "0.9" })),
+    ...caCityOccasionPaths.map((p) => ({ path: `ca/${p.city}/${p.occasion}`, priority: "0.9" })),
   ]
     .map(
       ({ path, priority }) => `  <url>
@@ -45,6 +52,8 @@ export async function getServerSideProps({ res }) {
     usStateSlugs: getAllStateSlugs(),
     ukCityOccasionPaths: getAllUkCityOccasionPaths(),
     ukRegionSlugs: getAllUkRegionSlugs(),
+    caCityOccasionPaths: getAllCaCityOccasionPaths(),
+    caRegionSlugs: getAllCaRegionSlugs(),
     lastmod,
   });
   res.setHeader("Content-Type", "text/xml; charset=utf-8");

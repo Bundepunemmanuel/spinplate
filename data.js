@@ -6,8 +6,9 @@
 // ============================================================
 
 import { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES } from "./ukData";
+import { CA_CITIES, CA_CITY_NOTES, CA_REGION_NAMES } from "./caData";
 
-export { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES };
+export { UK_CITIES, UK_CITY_NOTES, UK_REGION_NAMES, CA_CITIES, CA_CITY_NOTES, CA_REGION_NAMES };
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://spinplate-com.vercel.app"
@@ -965,8 +966,8 @@ export const OCCASIONS = [
   },
   {
     slug: "food-trucks",
-    name: "Food Trucks",
-    tagline: "Quick, good, and usually cash-friendly.",
+    name: "Quick Bites",
+    tagline: "Street food, market stalls, and fast local counters.",
     radiusMeters: 4000,
     categories: ["catering.fast_food"],
     extraFilter: null,
@@ -1310,7 +1311,7 @@ export const OCCASION_SEO = {
   brunch: { title: "Brunch Spots", noun: "brunch spots", shortNoun: "brunch" },
   "date-night": { title: "Date Night Restaurants", noun: "date-night restaurants", shortNoun: "date night" },
   coffee: { title: "Coffee Shops", noun: "coffee shops", shortNoun: "coffee" },
-  "food-trucks": { title: "Food Trucks & Quick Bites", noun: "food trucks and quick-bite spots", shortNoun: "food trucks" },
+  "food-trucks": { title: "Quick Bites & Street Food", noun: "quick-bite and street-food spots", shortNoun: "quick bites" },
   "happy-hour": { title: "Happy Hour Bars", noun: "happy-hour bars and pubs", shortNoun: "happy hour" },
   lunch: { title: "Lunch Spots", noun: "lunch spots", shortNoun: "lunch" },
   "late-night": { title: "Late Night Food", noun: "late-night food spots", shortNoun: "late-night food" },
@@ -1322,69 +1323,116 @@ export const OCCASION_SEO = {
   breweries: { title: "Breweries & Taprooms", noun: "brewery taprooms", shortNoun: "breweries" },
 };
 
+const UK_OCCASION_SEO_OVERRIDES = {
+  "food-trucks": { title: "Street Food & Quick Bites", noun: "street-food and takeaway spots", shortNoun: "street food" },
+  "patio-outdoor": { title: "Beer Gardens & Outdoor Dining", noun: "beer gardens and outdoor dining spots", shortNoun: "outdoor dining" },
+  bars: { title: "Pubs & Bars", noun: "pubs and bars", shortNoun: "pubs" },
+  "happy-hour": { title: "Pubs & Happy Hour Bars", noun: "pubs and early-evening bars", shortNoun: "happy hour" },
+};
+
+export function getOccasionSeo(city, occasion) {
+  if (city?.country === "UK" && UK_OCCASION_SEO_OVERRIDES[occasion.slug]) {
+    return UK_OCCASION_SEO_OVERRIDES[occasion.slug];
+  }
+  return (
+    OCCASION_SEO[occasion.slug] || {
+      title: occasion.name,
+      noun: `${occasion.name.toLowerCase()} spots`,
+      shortNoun: occasion.name.toLowerCase(),
+    }
+  );
+}
+
+const META_NO_CUISINE_SLUGS = new Set([
+  "happy-hour",
+  "bars",
+  "breweries",
+  "coffee",
+  "bakeries",
+  "dessert-ice-cream",
+]);
+
+function stableHash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
 // Builds click-worthy, length-checked <title> (<= ~60 chars) and
 // <meta name="description"> (120-160 chars) using real live Geoapify counts
 // and top cuisines when available — never invents fake numbers.
 export function getLocationShortLabel(city) {
   if (city?.country === "UK") return "UK";
+  if (city?.country === "CA") return city.province || "CA";
   return city?.state || "";
 }
 
 export function getCountryName(city) {
   if (city?.country === "UK") return "United Kingdom";
+  if (city?.country === "CA") return "Canada";
   return "United States";
 }
 
 export function getCountryHref(city) {
   if (city?.country === "UK") return "/uk";
+  if (city?.country === "CA") return "/ca";
   return "/us";
 }
 
 export function getCityRegionName(city) {
   if (city?.country === "UK") return UK_REGION_NAMES[city.region] || city.region;
+  if (city?.country === "CA") return CA_REGION_NAMES[city.region] || city.region;
   return STATE_NAMES[city?.state] || city?.state || "";
 }
 
 export function getCityRegionHref(city) {
   if (city?.country === "UK") return `/uk/${city.region}`;
+  if (city?.country === "CA") return `/ca/${city.region}`;
   return `/state/${city.state.toLowerCase()}`;
 }
 
 export function getCityOccasionHref(city, occasion) {
   const occasionSlug = typeof occasion === "string" ? occasion : occasion.slug;
   if (city?.country === "UK") return `/uk/${city.slug}/${occasionSlug}`;
+  if (city?.country === "CA") return `/ca/${city.slug}/${occasionSlug}`;
   return `/${city.slug}/${occasionSlug}`;
 }
 
 export function buildSeoMeta(city, occasion, stats) {
-  const seo = OCCASION_SEO[occasion.slug] || {
-    title: occasion.name,
-    noun: `${occasion.name.toLowerCase()} spots`,
-    shortNoun: occasion.name.toLowerCase(),
-  };
+  const seo = getOccasionSeo(city, occasion);
   const count = stats?.count || 0;
-  const cuisines = (stats?.topCuisines || []).slice(0, 2);
+  const countLabel = stats?.capped ? "100+" : String(count);
   const placeTag = getLocationShortLabel(city);
 
   let title = count > 0
-    ? `${seo.title} in ${city.name}, ${placeTag} (${count} Mapped)`
+    ? `${seo.title} in ${city.name}, ${placeTag} (${countLabel} Mapped)`
     : `${seo.title} in ${city.name}, ${placeTag} — SpinPlate`;
   if (title.length > 62) {
     title = count > 0
-      ? `${seo.title} in ${city.name} (${count}) | SpinPlate`
+      ? `${seo.title} in ${city.name} (${countLabel}) | SpinPlate`
       : `${seo.title} in ${city.name} | SpinPlate`;
   }
 
   let description;
   if (count > 0) {
-    const cuisineBit = cuisines.length ? `, including ${cuisines.join(" & ")}` : "";
+    const showCuisines = !META_NO_CUISINE_SLUGS.has(occasion.slug);
+    const cuisines = showCuisines ? (stats?.topCuisines || []).slice(0, 2) : [];
+    const hoods = (stats?.topNeighborhoods || []).slice(0, 2);
+
+    let detailBit = "";
+    if (cuisines.length) {
+      detailBit = `, including ${cuisines.join(" & ")}`;
+    } else if (hoods.length) {
+      detailBit = ` around ${hoods.join(" & ")}`;
+    }
+
     const extraFilterBit =
       occasion.extraFilter === "lateNight"
         ? "Filter open late"
         : occasion.extraFilter === "outdoorOnly"
         ? "Filter outdoor seating"
         : "Filter open now";
-    description = `Explore ${count} real ${seo.noun} near ${city.name}, ${placeTag}${cuisineBit}. ${extraFilterBit} or distance & spin one pick instantly.`;
+    description = `Explore ${countLabel} real ${seo.noun} near ${city.name}, ${placeTag}${detailBit}. ${extraFilterBit} or distance & spin one pick instantly.`;
   } else {
     description = `Find real ${seo.noun} near ${city.name}, ${placeTag} from live map data. Filter open now or distance, browse nearby picks, and spin one spot.`;
   }
@@ -1396,66 +1444,77 @@ export function buildSeoMeta(city, occasion, stats) {
   return { title, description, seo };
 }
 
-// Long-tail FAQ template for the other cities — {city} interpolated
-// at render time. Distinct per occasion/vertical, with no fabricated per-city claims.
+// Long-tail FAQ template for non-flagship cities — {city} interpolated
+// at render time. Honest about underlying map coverage.
 const GENERIC_FAQ_TEMPLATE = {
-  "brunch": { q: "What's the best brunch in {city} with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically — that's not something the underlying map data tracks reliably. Outdoor seating is the closest honest proxy; toggle it on if a patio matters more than a specific skyline." },
-  "date-night": { q: "What's a good romantic date night spot in {city}?", a: "\"Romantic\" isn't something the map data tags, so we can't filter for it directly. A quieter spot with outdoor seating tends to get closest — toggle that filter and tighten the distance for something walkable." },
-  "coffee": { q: "What's a good coffee shop in {city} for working?", a: "There's no reliable \"has wifi\" or \"laptop-friendly\" tag to filter on. Outdoor seating is the one proxy available, worth toggling if you want more than a counter and two stools." },
-  "food-trucks": { q: "Are there food trucks near me in {city} open late?", a: "Depends on how well each truck's hours are mapped — many don't list hours at all. Turn on \"open now\" to filter closed ones, but treat \"unknown\" as worth a call first." },
-  "happy-hour": { q: "Where's a good happy hour in {city}?", a: "SpinPlate doesn't track drink specials or pricing — that data doesn't exist here. What it can filter on is bar vs. pub type and distance; the deal-hunting part is on you." },
-  "lunch": { q: "Where can I get a quick lunch near me in {city}?", a: "Distance and \"open now\" are the two filters that matter most here — set a tight radius if you're on a short break, and turn on open-now so you're not sent somewhere already closed." },
-  "late-night": { q: "What's open late near me in {city}?", a: "Toggle \"stays open late\" and only spots whose mapped hours run past 10pm show up. Coverage depends on how well each place's late hours are actually mapped — treat anything unlisted as worth a call." },
-  "family-dinner": { q: "What's a good family-friendly dinner spot in {city}?", a: "There's no reliable \"kid-friendly\" tag to filter on, so this pulls from the same restaurant pool as any dinner search. A fully-mapped sit-down restaurant is generally a safer bet than a sparse listing." },
-  "patio-outdoor": { q: "Where can I eat outside in {city}?", a: "This filters specifically for venues tagged with outdoor seating — real tag data, not a guess. Coverage varies by city depending on how thoroughly that detail has been mapped." },
-  "bars": { q: "What's a good bar near me in {city}?", a: "This pulls from mapped bars and pubs within your radius — no ratings, since that data doesn't exist here. Spin again if the first pick doesn't fit." },
-  "dessert-ice-cream": { q: "Where can I get dessert or ice cream near me in {city}?", a: "This searches ice cream shops and dessert-focused cafes specifically — not general restaurants with a dessert menu, since that's a different category entirely." },
-  "bakeries": { q: "What's a good bakery in {city}?", a: "This filters for shops tagged specifically as bakeries — not cafes that happen to sell pastries. For a sit-down spot with baked goods, the Coffee or Brunch category has more options." },
-  "breweries": { q: "Are there any breweries near me in {city}?", a: "This looks for taprooms — places set up for drinking on-site — not brewing facilities without public tasting rooms. Not every brewery maps its taproom separately, so coverage can be patchy." },
+  brunch: { q: "What's the best brunch in {city} with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically — open map data rarely tracks that. Outdoor seating is the closest honest proxy; toggle it on if fresh air matters more than a specific skyline." },
+  "date-night": { q: "What's a good romantic date night spot in {city}?", a: "\"Romantic\" isn't something the map data tags directly. Tightening the radius to a walkable area and prioritizing sit-down kitchens with full details tends to surface stronger date-night picks." },
+  coffee: { q: "What's a good coffee shop in {city} for working?", a: "There's no reliable wifi or laptop-friendly tag to filter on. Check each sample card's website link or opening hours before heading over to work." },
+  "food-trucks": { q: "Does this {city} page include food trucks and quick counters?", a: "Yes — it pulls street food, takeaway counters, and fast-casual spots mapped within the search radius. Local independents are prioritized over major chains, and hours are worth a quick check." },
+  "happy-hour": { q: "Where's a good happy hour in {city}?", a: "SpinPlate doesn't track drink specials or pricing. What it does give you is which mapped bars and pubs are nearby and open now so you can pick a spot quickly." },
+  lunch: { q: "Where can I get a quick lunch near me in {city}?", a: "Keep distance at 1km and switch on \"open now\" so dinner-only kitchens don't clutter your midday break." },
+  "late-night": { q: "What's open late near me in {city}?", a: "Toggle \"stays open late\" to restrict the pool to mapped spots whose hours run past 10pm. Anything without listed hours is worth confirming before you head out." },
+  "family-dinner": { q: "What's a good family-friendly dinner spot in {city}?", a: "Open map data doesn't carry a kid-friendly flag, so SpinPlate surfaces well-mapped sit-down restaurants with accessible and outdoor-seating tags where available." },
+  "patio-outdoor": { q: "Where can I eat outside in {city}?", a: "This filters specifically for venues tagged with outdoor seating — actual map tags rather than guesses, though coverage varies by area." },
+  bars: { q: "What's a good bar or pub near me in {city}?", a: "No star ratings here — just mapped bars, pubs, and biergartens within your radius. Use distance and open-now filters, then spin again if the vibe isn't right." },
+  "dessert-ice-cream": { q: "Where can I get dessert or ice cream near me in {city}?", a: "This focuses specifically on dedicated ice cream shops and dessert cafes — not general restaurants that happen to carry a dessert menu." },
+  bakeries: { q: "What's a good bakery in {city}?", a: "This filters for shops tagged specifically as bakeries — bread, pastry, and morning bake shops rather than sit-down cafes." },
+  breweries: { q: "Are there any breweries near me in {city}?", a: "This searches mapped taprooms set up for on-site drinks rather than production-only breweries without a tasting room." },
 };
 
-// Standard FAQs that apply to every occasion — parameterized with clean SEO
-// labels and honest about what the underlying data can and can't tell you.
-function getStandardFaqs(city, occasion) {
-  const seo = OCCASION_SEO[occasion.slug] || {
-    title: occasion.name,
-    noun: `${occasion.name.toLowerCase()} spots`,
-    shortNoun: occasion.name.toLowerCase(),
-  };
+// Generates 4 concise, varied, data-grounded FAQs per page instead of
+// repeating the exact same 6 boilerplate questions across 1,768 URLs.
+function getStandardFaqs(city, occasion, stats) {
+  const seo = getOccasionSeo(city, occasion);
   const radiusKm = occasion.radiusMeters / 1000;
+  const h = stableHash(`${city.slug}:${occasion.slug}`);
+  const centerWord = city.country === "UK" ? "central" : "downtown";
+  const countLabel = stats?.capped ? "100+" : String(stats?.count || 0);
+  const hoods = stats?.topNeighborhoods || [];
+  const hoodLine =
+    hoods.length >= 2
+      ? ` The densest mapped pockets sit around ${hoods.slice(0, 3).join(", ")}.`
+      : hoods.length === 1
+      ? ` Many mapped listings sit around ${hoods[0]}.`
+      : "";
+
+  const qCountVariants = [
+    `How many ${seo.noun} are mapped in ${city.name}?`,
+    `What does the ${city.name} ${seo.shortNoun} pool cover?`,
+    `How big is the ${seo.shortNoun} list around ${city.name}?`,
+  ];
+  const aCount = stats?.count
+    ? `SpinPlate currently pulls ${countLabel} real ${seo.noun} within ${radiusKm}km of ${centerWord} ${city.name} from OpenStreetMap via Geoapify.${hoodLine} ${stats.closePct >= 40 ? `${stats.closePct}% sit inside ${stats.halfRadiusKm}km.` : ""}`.trim()
+    : `SpinPlate queries live OpenStreetMap listings within ${radiusKm}km of ${centerWord} ${city.name} every time you spin, so counts stay aligned with the map rather than a stale list.`;
+
+  const qHoursVariants = [
+    `Can I filter ${city.name} ${seo.shortNoun} by what's open now?`,
+    `Are the ${seo.noun} shown in ${city.name} actually open?`,
+    `How do opening hours work for ${seo.shortNoun} in ${city.name}?`,
+  ];
+  const hoursPctBit = stats?.hoursPct >= 20 ? ` Roughly ${stats.hoursPct}% of mapped spots here include posted hours.` : "";
+  const aHours = `Turn on "open now" to exclude places marked closed in ${city.name}'s local time.${hoursPctBit} Spots without mapped hours stay labeled as unknown rather than dropped automatically.`;
+
+  const qPickVariants = [
+    `Why doesn't SpinPlate rank ${city.name} ${seo.noun} by star ratings?`,
+    `How does the spinner choose one ${seo.shortNoun} spot in ${city.name}?`,
+    `How are ${seo.noun} selected on this ${city.name} page?`,
+  ];
+  const outdoorBit = stats?.outdoorPct >= 15 ? ` About ${stats.outdoorPct}% also carry outdoor-seating tags.` : "";
+  const aPick =
+    h % 2 === 0
+      ? `Open map data doesn't carry reliable review scores, so we don't invent ratings. The spinner picks randomly from your filtered pool with a gentle nudge toward fuller listings — name, address, hours, and website.${outdoorBit}`
+      : `After you set distance (1km, 3km, or 5km+) and filters, SpinPlate picks one spot at random instead of giving you another ranked list to scroll through.${outdoorBit}`;
+
   return [
-    {
-      q: `How does SpinPlate pick from ${seo.noun} in ${city.name}?`,
-      a: `It pulls real, currently-mapped ${seo.noun} from OpenStreetMap (via Geoapify) within your chosen distance, filters by whatever you've toggled, then picks one at random — with a slight nudge toward listings that have more complete data (like a cuisine tag set). No ratings or reviews factor in, because that data doesn't reliably exist for this category.`,
-    },
-    {
-      q: `Are these ${seo.noun} in ${city.name} open right now?`,
-      a: `If you turn on "open now," SpinPlate only shows spots whose mapped hours say they're currently open. Some venues don't have hours mapped at all — those are marked "unknown" and left in the pool rather than assumed closed, since a wrong guess would unfairly filter out a real option.`,
-    },
-    {
-      q: `Can I filter ${seo.shortNoun} by distance in ${city.name}?`,
-      a: `Yes — the distance filter on this page lets you narrow to 1km, 3km, or open it up to 5km+ from ${city.name}'s center point.`,
-    },
-    {
-      q: `Does SpinPlate show ratings for ${city.name} ${seo.noun}?`,
-      a: `No, on purpose. The underlying map data doesn't carry reliable rating data, and we'd rather leave it out than make something up. If you want reviews before you go, that's what your maps app is for.`,
-    },
-    {
-      q: `What are the best ${seo.noun} near me in ${city.name}?`,
-      a: `"Best" is subjective, and there's no ratings data behind any of this to rank by. What SpinPlate does instead is nudge the random pick slightly toward listings with more complete map data — a name, an address, sometimes a cuisine tag — since a fuller listing tends to be a more established, real place.`,
-    },
-    {
-      q: `How many ${seo.noun} near me in ${city.name} are included?`,
-      a: `Every spot in the pool is within ${radiusKm}km of ${city.name}'s center — real, currently-mapped ${seo.noun} pulled live, not a static list someone wrote once. The exact count shifts as the underlying map data changes.`,
-    },
+    { q: qCountVariants[h % qCountVariants.length], a: aCount },
+    { q: qHoursVariants[(h + 1) % qHoursVariants.length], a: aHours },
+    { q: qPickVariants[(h + 2) % qPickVariants.length], a: aPick },
   ];
 }
 
-// Resolves the long-tail FAQ for a city+occasion pair to a plain {q, a}
-// object — always fully resolved before it's ever returned from
-// getStaticProps, so it stays JSON-serializable.
 function getLongTailFaq(city, occasion) {
-  if (city.country !== "UK" && city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
+  if (city.country !== "UK" && city.country !== "CA" && city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
     return FLAGSHIP_FAQ[occasion.slug][city.slug];
   }
   const template = GENERIC_FAQ_TEMPLATE[occasion.slug];
@@ -1465,45 +1524,94 @@ function getLongTailFaq(city, occasion) {
   };
 }
 
-export function getFaqs(city, occasion) {
-  return [...getStandardFaqs(city, occasion), getLongTailFaq(city, occasion)];
+export function getFaqs(city, occasion, stats = null) {
+  return [...getStandardFaqs(city, occasion, stats), getLongTailFaq(city, occasion)];
 }
 
-// Returns the hand-written local-color note for flagship cities, or null
-// for everyone else (those pages use a live-data stat sentence instead —
-// see buildAreaStatSentence in geoapify.js, called from getStaticProps).
 export function getCityNote(city, occasion) {
   if (!city.flagship) return null;
   if (city.country === "UK") {
     return UK_CITY_NOTES[occasion.slug]?.[city.slug] || null;
   }
+  if (city.country === "CA") {
+    return CA_CITY_NOTES[occasion.slug]?.[city.slug] || null;
+  }
   return CITY_NOTES[occasion.slug]?.[city.slug] || null;
 }
 
-// One honest, occasion-level practical sentence, reused across every city
-// in that category (both flagship and data-driven pages) as a consistent
-// third sentence in the "About" section. Deliberately general — real
-// advice about how the category/data behaves, not a fabricated per-city
-// claim. This is how the About section stays a genuine paragraph at 650
-// pages without inventing "local color" for cities we don't actually know.
-const OCCASION_TIPS = {
-  brunch: "Spinning earlier in the day tends to turn up shorter waits, especially on weekends.",
-  "date-night": "If ambiance matters more than food, the outdoor-seating toggle is the closest honest proxy this data offers.",
-  coffee: "There's no reliable wifi or seating-capacity tag, so if you need a place to work, it's worth a quick look at the map pin before committing.",
-  "food-trucks": "Truck hours are inconsistently mapped, so treat anything without listed hours as worth a call or a text before the drive.",
-  "happy-hour": "None of this tracks drink specials or pricing, so the deal-hunting part is still on you once you get there.",
-  lunch: "A tighter distance filter matters more here than for most categories, since lunch breaks don't leave much room for a long drive.",
-  "late-night": "Toggle \"stays open late\" if the default pool feels too broad — not every bar or fast-food spot in the category actually stays open past dinner.",
-  "family-dinner": "There's no kid-friendly tag to filter on, so a fully-mapped, established-looking listing is generally a safer bet than a sparse one.",
-  "patio-outdoor": "Coverage depends entirely on whether someone bothered to map the outdoor-seating detail, so a shorter list here doesn't necessarily mean fewer patios exist.",
-  bars: "No ratings factor into the pick, so spin again if the first one doesn't match the vibe you're after.",
-  "dessert-ice-cream": "This stays separate from general restaurants with a dessert menu — it's dedicated ice cream shops and dessert cafes only.",
-  bakeries: "This filters for dedicated bakeries, not cafes that happen to sell pastries on the side.",
-  breweries: "This looks for taprooms specifically, not brewing facilities without a public space to actually sit and drink.",
+const OCCASION_TIP_VARIANTS = {
+  brunch: [
+    "Spinning earlier on weekends usually means shorter waits at popular cafes.",
+    "Narrowing to 1km helps turn brunch into a walkable morning instead of a drive.",
+    "Use the outdoor-seating toggle if you're hoping to sit outside when weather cooperates.",
+  ],
+  "date-night": [
+    "If atmosphere matters most, toggle outdoor seating and tighten the distance for a walkable stop.",
+    "Check each sample card's website link if you want to peek at menus or book ahead.",
+    "Date-night picks lean toward sit-down restaurants with fuller details rather than fast-casual spots.",
+  ],
+  coffee: [
+    "Because wifi and seating aren't reliably tagged, peeking at the map pin or website helps if you plan to work.",
+    "Keep the radius at 1km to surface independents actually on your walk.",
+    "Turn on open-now early or late in the day since smaller roasters often close mid-afternoon.",
+  ],
+  "food-trucks": [
+    "Street-food and quick-counter hours vary a lot — verify listings without posted hours before heading out.",
+    "SpinPlate ranks independent stalls, markets, and local counters ahead of major fast-food chains in the sample list.",
+    "Tighten to 1–3km to find quick walkable bites rather than highway drive-thrus.",
+  ],
+  "happy-hour": [
+    "Drink specials and prices aren't tracked in open map data — confirm deals on the venue's website or at the bar.",
+    "Switch on open-now right after work so early-evening choices match who's actually pouring.",
+    "Widen to 5km+ if you want to explore neighbourhoods beyond the core bar strip.",
+  ],
+  lunch: [
+    "A tight 1km distance filter makes the biggest difference when your lunch break is short.",
+    "Turning on open-now helps skip dinner-only kitchens that aren't open midday.",
+    "Use cuisine chips above the spin button to settle a group lunch in one tap.",
+  ],
+  "late-night": [
+    "Switch on \"stays open late\" so early-closing kitchens drop out of the pool automatically.",
+    "Late-night hours shift between weeknights and weekends — check posted hours when listed.",
+    "Fewer spots list exact late closing times, so confirm anything marked unknown before walking over.",
+  ],
+  "family-dinner": [
+    "No kid-friendly tag exists in open map data, so well-mapped sit-down restaurants and accessible listings are surfaced first.",
+    "Use cuisine filters to pick a style everyone agrees on before spinning.",
+    "Outdoor seating can make noisy or larger group dinners much easier in warm weather.",
+  ],
+  "patio-outdoor": [
+    "Results rely on explicit outdoor-seating tags, so a shorter list can simply mean fewer venues have that detail mapped.",
+    "Always double-check seasonal patio status outside warmer months.",
+    "Pair with open-now so afternoon and evening picks match current service hours.",
+  ],
+  bars: [
+    "No ratings factor into the spin — if the first pub or bar doesn't fit the mood, spin again.",
+    "Switch between 1km for a walkable crawl or 3–5km+ to explore another neighbourhood.",
+    "Pubs, biergartens, and cocktail bars all live in this pool — check the venue link if you care about vibe.",
+  ],
+  "dessert-ice-cream": [
+    "This keeps dedicated ice cream, gelato, and dessert shops separate from full restaurants.",
+    "Open-now helps catch seasonal scoop stands that close early or take winter breaks.",
+    "Widen to 5km+ if a tight radius only turns up a couple of sweet shops.",
+  ],
+  bakeries: [
+    "Filters specifically for dedicated bakeries and bread shops rather than general cafes.",
+    "Morning visits give you the widest selection before popular pastries sell out.",
+    "Turn on open-now in the afternoon — many independent bakeries close once daily batches run out.",
+  ],
+  breweries: [
+    "Focuses on mapped taprooms open for drinks on-site rather than production-only breweries.",
+    "Because taprooms spread out in many cities, 5km+ usually returns the strongest pool.",
+    "Check posted hours before visiting, since smaller taprooms often open later midweek.",
+  ],
 };
 
-export function getOccasionTip(occasionSlug) {
-  return OCCASION_TIPS[occasionSlug] || "";
+export function getOccasionTip(occasionSlug, citySlug = "") {
+  const variants = OCCASION_TIP_VARIANTS[occasionSlug];
+  if (!variants || !variants.length) return "";
+  const idx = citySlug ? stableHash(`${citySlug}:${occasionSlug}:tip`) % variants.length : 0;
+  return variants[idx];
 }
 
 // Converts a hex color like "#C1553A" into an rgba() string with the given
@@ -1567,10 +1675,11 @@ export function getAllStates() {
   return getAllStateSlugs().map((slug) => getStateBySlug(slug)).filter(Boolean);
 }
 
-// ---------- Multi-country & UK region helpers ----------
+// ---------- Multi-country & regional helpers ----------
 export const ALL_CITIES = [
   ...CITIES.map((c) => ({ ...c, country: "US" })),
   ...UK_CITIES,
+  ...CA_CITIES,
 ];
 
 export const COUNTRIES = [
@@ -1599,6 +1708,19 @@ export const COUNTRIES = [
     accent: "#3A7D7C",
     accentText: "#8AD1CF",
     blurb: "England, Scotland, Wales, and Northern Ireland — from Bristol to Edinburgh.",
+  },
+  {
+    code: "CA",
+    slug: "ca",
+    name: "Canada",
+    shortName: "Canada",
+    flag: "🇨🇦",
+    href: "/ca",
+    regionLabel: "11 provinces & territories",
+    cityCount: CA_CITIES.length,
+    accent: "#B0423A",
+    accentText: "#EB9088",
+    blurb: "Coast to coast — Toronto, Vancouver, Montreal, Halifax, and Whitehorse.",
   },
 ];
 
@@ -1643,4 +1765,47 @@ export function getUkRegionBySlug(regionSlug) {
 
 export function getAllUkRegions() {
   return getAllUkRegionSlugs().map((slug) => getUkRegionBySlug(slug)).filter(Boolean);
+}
+
+export function getCaCityBySlug(slug) {
+  return CA_CITIES.find((c) => c.slug === slug);
+}
+
+export function getAllCaCityOccasionPaths() {
+  const paths = [];
+  CA_CITIES.forEach((city) => {
+    OCCASIONS.forEach((occasion) => {
+      paths.push({ city: city.slug, occasion: occasion.slug });
+    });
+  });
+  return paths;
+}
+
+export function getCaCitiesByRegion(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  return CA_CITIES
+    .filter((c) => c.region === slug)
+    .sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)));
+}
+
+export function getAllCaRegionSlugs() {
+  return Object.keys(CA_REGION_NAMES);
+}
+
+export function getCaRegionBySlug(regionSlug) {
+  const slug = regionSlug.toLowerCase();
+  const cities = getCaCitiesByRegion(slug);
+  if (!cities.length) return null;
+  const primary = cities[0];
+  return {
+    slug,
+    name: CA_REGION_NAMES[slug],
+    country: "CA",
+    city: primary,
+    cities,
+  };
+}
+
+export function getAllCaRegions() {
+  return getAllCaRegionSlugs().map((slug) => getCaRegionBySlug(slug)).filter(Boolean);
 }

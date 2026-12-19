@@ -11,6 +11,9 @@ export default function Footer() {
           <Link href="/uk" className="hover:text-gold">
             United Kingdom
           </Link>
+          <Link href="/ca" className="hover:text-gold">
+            Canada
+          </Link>
         </div>
         <p className="max-w-md">
           Venue data comes from OpenStreetMap contributors. Hours, ratings,

@@ -18,6 +18,9 @@ export default function Header() {
           <Link href="/uk" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
             UK
           </Link>
+          <Link href="/ca" className="rounded-full px-2.5 py-1 transition-colors hover:bg-wine2 hover:text-gold">
+            CA
+          </Link>
         </nav>
       </div>
     </header>

@@ -4,12 +4,12 @@ import { useRouter } from "next/router";
 import {
   CITIES,
   OCCASIONS,
-  OCCASION_SEO,
   SITE_URL,
   STATE_NAMES,
   buildSeoMeta,
   getCityBySlug,
   getOccasionBySlug,
+  getOccasionSeo,
   getAllCityOccasionPaths,
   getFaqs,
   getCityNote,
@@ -18,6 +18,7 @@ import {
 } from "../../data";
 import { fetchAreaSnapshot, buildStatSentence } from "../../geoapify";
 import SpinWidget from "../../SpinWidget";
+import SampleVenuesGrid, { buildSampleItemListJsonLd } from "../../SampleVenuesGrid";
 
 function hashSlug(str) {
   let h = 0;
@@ -48,14 +49,15 @@ export async function getStaticProps({ params }) {
     radiusMeters: occasion.radiusMeters,
     categories: occasion.categories,
     sampleLimit: 8,
+    occasionSlug: occasion.slug,
   });
 
   const stats = snapshot?.stats || null;
   const sampleVenues = snapshot?.sampleVenues || [];
-  const seoNoun = OCCASION_SEO[occasion.slug]?.noun || `${occasion.name.toLowerCase()} spots`;
+  const seoNoun = getOccasionSeo(city, occasion).noun;
   const statSentence = stats ? buildStatSentence(city, occasion, stats, seoNoun) : null;
   const localNote = getCityNote(city, occasion);
-  const tip = getOccasionTip(occasion.slug);
+  const tip = getOccasionTip(occasion.slug, city.slug);
 
   let areaNote;
   if (localNote) {
@@ -72,7 +74,8 @@ export async function getStaticProps({ params }) {
       stats,
       sampleVenues,
     },
-    revalidate: 86400,
+    // Self-heal quickly (5 min) if Geoapify returned nothing or timed out.
+    revalidate: snapshot ? 86400 : 300,
   };
 }
 
@@ -82,7 +85,7 @@ export default function CityOccasionPage({ city, occasion, areaNote, stats, samp
   const canonicalUrl = `${SITE_URL}/${city.slug}/${occasion.slug}`;
   const stateName = STATE_NAMES[city.state] || city.state;
   const { title, description, seo } = buildSeoMeta(city, occasion, stats);
-  const faqs = getFaqs(city, occasion);
+  const faqs = getFaqs(city, occasion, stats);
   const radiusKm = occasion.radiusMeters / 1000;
 
   const otherOccasions = OCCASIONS.filter((o) => o.slug !== occasion.slug);
@@ -122,23 +125,7 @@ export default function CityOccasionPage({ city, occasion, areaNote, stats, samp
     ],
   };
 
-  const itemListJsonLd = sampleVenues?.length
-    ? {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        name: `Mapped ${seo.noun} in ${city.name}, ${city.state}`,
-        itemListElement: sampleVenues.map((v, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "FoodEstablishment",
-            name: v.name,
-            ...(v.address ? { address: v.address } : {}),
-            ...(v.cuisine ? { servesCuisine: v.cuisine } : {}),
-          },
-        })),
-      }
-    : null;
+  const itemListJsonLd = buildSampleItemListJsonLd(city, seo, sampleVenues, city.state);
 
   return (
     <>
@@ -183,7 +170,7 @@ export default function CityOccasionPage({ city, occasion, areaNote, stats, samp
         style={{ backgroundColor: withAlpha(city.accent, 0.18), color: city.accentText }}
       >
         <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: city.accent }} />
-        {city.name}, {city.state}{stats?.count ? ` · ${stats.count} mapped` : ""}
+        {city.name}, {city.state}{stats?.count ? ` · ${stats.capped ? "100+" : stats.count} mapped` : ""}
       </div>
       <h1 className="font-display text-4xl font-semibold leading-tight text-cream sm:text-5xl">
         {seo.title} in {city.name}
@@ -217,59 +204,7 @@ export default function CityOccasionPage({ city, occasion, areaNote, stats, samp
         </p>
       </section>
 
-      {sampleVenues?.length > 0 && (
-        <section className="mt-8">
-          <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-cream/50">
-              Sample {seo.noun} in {city.name}
-            </h2>
-            {stats?.count > sampleVenues.length && (
-              <span className="text-xs text-cream/40">
-                Showing {sampleVenues.length} of {stats.count} mapped
-              </span>
-            )}
-          </div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {sampleVenues.map((v) => (
-              <div key={v.id || v.name} className="rounded-2xl bg-wine2 p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="font-display text-base font-semibold leading-snug text-cream">
-                    {v.name}
-                  </div>
-                  <span className="flex-shrink-0 font-mono text-[11px] text-cream/45">
-                    {v.distanceKm} km
-                  </span>
-                </div>
-                {v.address && (
-                  <p className="mt-1 line-clamp-1 text-xs text-cream/55">{v.address}</p>
-                )}
-                {(v.cuisine || v.outdoorSeating || v.wheelchair) && (
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-medium">
-                    {v.cuisine && (
-                      <span
-                        className="rounded-full px-2.5 py-0.5"
-                        style={{ backgroundColor: withAlpha(city.accent, 0.2), color: city.accentText }}
-                      >
-                        {v.cuisine}
-                      </span>
-                    )}
-                    {v.outdoorSeating && (
-                      <span className="rounded-full bg-cream/10 px-2.5 py-0.5 text-cream/70">
-                        Outdoor seating
-                      </span>
-                    )}
-                    {v.wheelchair && (
-                      <span className="rounded-full bg-cream/10 px-2.5 py-0.5 text-cream/70">
-                        Wheelchair accessible
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <SampleVenuesGrid city={city} seo={seo} stats={stats} sampleVenues={sampleVenues} />
 
       <section className="mt-8">
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-cream/50">
