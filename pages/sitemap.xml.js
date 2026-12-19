@@ -1,16 +1,15 @@
-import { getAllCityOccasionPaths, getAllStateSlugs } from "../data";
+import { getAllCityOccasionPaths, getAllStateSlugs, SITE_URL } from "../data";
 
-const SITE_URL = "https://spinplate-com.vercel.app"; // update once deployed on a real domain
-
-function generateSitemap(cityOccasionPaths, stateSlugs) {
+function generateSitemap(cityOccasionPaths, stateSlugs, lastmod) {
   const urls = [
     { path: "", priority: "1.0" },
-    ...stateSlugs.map((s) => ({ path: `state/${s}`, priority: "0.7" })),
-    ...cityOccasionPaths.map((p) => ({ path: `${p.city}/${p.occasion}`, priority: "0.8" })),
+    ...stateSlugs.map((s) => ({ path: `state/${s}`, priority: "0.8" })),
+    ...cityOccasionPaths.map((p) => ({ path: `${p.city}/${p.occasion}`, priority: "0.9" })),
   ]
     .map(
       ({ path, priority }) => `  <url>
     <loc>${SITE_URL}/${path}</loc>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>
   </url>`
@@ -24,8 +23,10 @@ ${urls}
 }
 
 export async function getServerSideProps({ res }) {
-  const sitemap = generateSitemap(getAllCityOccasionPaths(), getAllStateSlugs());
-  res.setHeader("Content-Type", "text/xml");
+  const lastmod = new Date().toISOString().split("T")[0];
+  const sitemap = generateSitemap(getAllCityOccasionPaths(), getAllStateSlugs(), lastmod);
+  res.setHeader("Content-Type", "text/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=43200");
   res.write(sitemap);
   res.end();
   return { props: {} };

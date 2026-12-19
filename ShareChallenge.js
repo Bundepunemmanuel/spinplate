@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SITE_HOST } from "./data";
 
 const OCCASION_EMOJI = {
   brunch: "🥐",
@@ -137,7 +138,7 @@ function drawShareImage({ venue, city, occasion, poolSize, accent }) {
 
     ctx.font = "500 26px sans-serif";
     ctx.fillStyle = "rgba(247,240,228,0.45)";
-    ctx.fillText("spinplate.vercel.app", 72, canvas.height - 60);
+    ctx.fillText(SITE_HOST, 72, canvas.height - 60);
 
     canvas.toBlob((blob) => resolve(blob), "image/png");
   });
@@ -187,7 +188,7 @@ function drawChallengeImage({ venue, city, occasion, poolSize, accent }) {
 
     ctx.font = "500 26px sans-serif";
     ctx.fillStyle = "rgba(247,240,228,0.45)";
-    ctx.fillText("spinplate.vercel.app", 72, canvas.height - 60);
+    ctx.fillText(SITE_HOST, 72, canvas.height - 60);
 
     canvas.toBlob((blob) => resolve(blob), "image/png");
   });

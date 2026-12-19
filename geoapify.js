@@ -50,18 +50,18 @@ async function fetchWithTimeout(url, timeoutMs) {
 // unchanged from the Overpass version — same field names).
 function normalizeFeature(feature) {
   const p = feature.properties || {};
-  if (!p.name) return null; // an unnamed listing isn't useful for a "surprise me" pick
+  if (typeof p.name !== "string" || !p.name.trim()) return null; // an unnamed listing isn't useful for a "surprise me" pick
 
   const lat = feature.geometry?.coordinates?.[1];
   const lng = feature.geometry?.coordinates?.[0];
 
   return {
     id: p.place_id,
-    name: p.name,
+    name: p.name.trim(),
     lat,
     lng,
-    address: p.address_line2 || p.formatted || null,
-    cuisine: p.catering?.cuisine || null,
+    address: typeof p.address_line2 === "string" ? p.address_line2 : typeof p.formatted === "string" ? p.formatted : null,
+    cuisine: typeof p.catering?.cuisine === "string" ? p.catering.cuisine : null,
     openingHours: p.opening_hours || null,
     outdoorSeating: p.outdoor_seating === true || p.catering?.outdoor_seating === true,
     wheelchair: p.wheelchair === "yes" || p.wheelchair === true,
@@ -85,54 +85,127 @@ export async function fetchVenues({ lat, lng, radiusMeters, categories, limit })
   return venues;
 }
 
-// Build-time-only helper: computes honest aggregate stats for a city's
-// content section, used instead of hand-written "local color" for the 47
-// non-flagship cities (see getCityNote / getStaticProps in
-// pages/[city]/[occasion].js). Every number here is real — nothing invented.
-// Fails soft: returns null on any error so a page never fails to build
-// just because a stats call hiccuped.
-export async function fetchAreaStats({ lat, lng, radiusMeters, categories }) {
-  try {
-    const venues = await fetchVenues({ lat, lng, radiusMeters, categories, limit: 100 });
-    if (!venues.length) return null;
+// Build-time helper: fetches live Geoapify venues ONCE per page and returns
+// both honest aggregate stats and up to 8 lean, well-mapped sample venues so
+// Googlebot and visitors immediately see real local spots in the HTML.
+// Fails soft (returns null) so a flaky API call never breaks the build.
+function cleanCuisineLabel(raw) {
+  if (typeof raw !== "string" || !raw) return null;
+  const first = raw.split(";")[0]?.trim().replace(/_/g, " ");
+  if (!first) return null;
+  return first.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
 
-    const withOutdoor = venues.filter((v) => v.outdoorSeating).length;
-    const withWheelchair = venues.filter((v) => v.wheelchair).length;
-    const halfRadiusKm = radiusMeters / 1000 / 2;
-    const withinHalfRadius = venues.filter((v) => v.distanceKm <= halfRadiusKm).length;
+function venueCompletenessScore(v) {
+  let score = 0;
+  if (v.address) score += 2;
+  if (v.cuisine) score += 2;
+  if (v.openingHours) score += 2;
+  if (v.outdoorSeating) score += 1;
+  if (v.wheelchair) score += 1;
+  return score;
+}
 
-    const cuisineCounts = {};
-    venues.forEach((v) => {
-      if (!v.cuisine) return;
-      v.cuisine.split(";").forEach((c) => {
-        const clean = c.trim().replace(/_/g, " ");
-        if (!clean) return;
-        cuisineCounts[clean] = (cuisineCounts[clean] || 0) + 1;
-      });
+export async function fetchAreaSnapshot({ lat, lng, radiusMeters, categories, sampleLimit = 8 }) {
+  if (!API_KEY) return null;
+  const url = buildUrl({ lat, lng, radiusMeters, categories, limit: 100 });
+
+  let data = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (res.status === 429 && attempt === 0) {
+          await new Promise((r) => setTimeout(r, 350 + Math.random() * 400));
+          continue;
+        }
+        if (!res.ok) return null;
+        data = await res.json();
+        break;
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      if (attempt === 1) return null;
+    }
+  }
+
+  if (!data) return null;
+
+  const venues = (data.features || [])
+    .map(normalizeFeature)
+    .filter(Boolean)
+    .map((v) => ({ ...v, distanceKm: haversineKm(lat, lng, v.lat, v.lng) }));
+
+  if (!venues.length) return null;
+
+  const withOutdoor = venues.filter((v) => v.outdoorSeating).length;
+  const withWheelchair = venues.filter((v) => v.wheelchair).length;
+  const halfRadiusKm = radiusMeters / 1000 / 2;
+  const withinHalfRadius = venues.filter((v) => v.distanceKm <= halfRadiusKm).length;
+
+  const cuisineCounts = {};
+  venues.forEach((v) => {
+    if (!v.cuisine) return;
+    v.cuisine.split(";").forEach((c) => {
+      const clean = c.trim().replace(/_/g, " ");
+      if (!clean) return;
+      cuisineCounts[clean] = (cuisineCounts[clean] || 0) + 1;
     });
-    const topCuisines = Object.entries(cuisineCounts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 2)
-      .map(([name]) => name);
+  });
+  const topCuisines = Object.entries(cuisineCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([name]) => name);
 
-    return {
+  // Deduplicate by name and prefer the most completely mapped, closest spots
+  const seenNames = new Set();
+  const sampleVenues = [...venues]
+    .sort((a, b) => {
+      const diff = venueCompletenessScore(b) - venueCompletenessScore(a);
+      return diff !== 0 ? diff : a.distanceKm - b.distanceKm;
+    })
+    .filter((v) => {
+      if (typeof v.name !== "string") return false;
+      const key = v.name.trim().toLowerCase();
+      if (!key || seenNames.has(key)) return false;
+      seenNames.add(key);
+      return true;
+    })
+    .slice(0, sampleLimit)
+    .map((v) => ({
+      id: v.id,
+      name: v.name,
+      address: v.address || null,
+      cuisine: cleanCuisineLabel(v.cuisine),
+      distanceKm: Math.round(v.distanceKm * 10) / 10,
+      outdoorSeating: Boolean(v.outdoorSeating),
+      wheelchair: Boolean(v.wheelchair),
+    }));
+
+  return {
+    stats: {
       count: venues.length,
       outdoorPct: Math.round((withOutdoor / venues.length) * 100),
       wheelchairPct: Math.round((withWheelchair / venues.length) * 100),
       closePct: Math.round((withinHalfRadius / venues.length) * 100),
       halfRadiusKm,
       topCuisines,
-    };
-  } catch {
-    return null;
-  }
+    },
+    sampleVenues,
+  };
 }
 
-// Turns real Geoapify stats into a sentence — this replaces hand-written
-// "local color" for the 47 non-flagship cities. Every number here is real
+export async function fetchAreaStats({ lat, lng, radiusMeters, categories }) {
+  const snapshot = await fetchAreaSnapshot({ lat, lng, radiusMeters, categories, sampleLimit: 0 });
+  return snapshot ? snapshot.stats : null;
+}
+
+// Turns real Geoapify stats into a sentence — every number here is real
 // and traceable to the actual fetch; nothing is invented. Template choice
-// is deterministic (hashed from city+occasion) so the same page reads the
-// same way across rebuilds, not randomly different each deploy.
+// is deterministic (hashed from city+occasion) so pages read consistently.
 function hashString(s) {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
@@ -141,19 +214,19 @@ function hashString(s) {
 
 const STAT_TEMPLATES = [
   ({ count, label, radiusKm, city }) =>
-    `${count} spot${count === 1 ? "" : "s"} for ${label} ${count === 1 ? "is" : "are"} currently mapped within ${radiusKm}km of downtown ${city}.`,
+    `${count} ${label} ${count === 1 ? "is" : "are"} currently mapped within ${radiusKm}km of downtown ${city}.`,
   ({ count, label, radiusKm, city }) =>
-    `${city} has ${count} mapped spot${count === 1 ? "" : "s"} for ${label} within ${radiusKm}km.`,
+    `${city} has ${count} mapped ${label} within ${radiusKm}km.`,
   ({ count, label, radiusKm, city }) =>
-    `Within ${radiusKm}km of ${city}, there ${count === 1 ? "is" : "are"} ${count} spot${count === 1 ? "" : "s"} mapped for ${label}.`,
+    `Within ${radiusKm}km of ${city}, there ${count === 1 ? "is" : "are"} ${count} mapped ${label}.`,
 ];
 
-export function buildStatSentence(city, occasion, stats) {
-  const label = occasion.name.toLowerCase();
+export function buildStatSentence(city, occasion, stats, nounOverride) {
+  const label = nounOverride || occasion.name.toLowerCase();
   const radiusKm = occasion.radiusMeters / 1000;
 
   if (!stats || stats.count === 0) {
-    return `SpinPlate pulls live ${label} listings from OpenStreetMap around ${city.name} — spin to see what's actually mapped nearby.`;
+    return `SpinPlate pulls live ${label} from OpenStreetMap around ${city.name} — spin to see what's actually mapped nearby.`;
   }
 
   const templateIndex = hashString(`${city.slug}:${occasion.slug}`) % STAT_TEMPLATES.length;

@@ -2,9 +2,8 @@ import Head from "next/head";
 import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
 import Header from "../Header";
 import Footer from "../Footer";
+import { SITE_URL } from "../data";
 import "../styles.css";
-
-const SITE_URL = "https://spinplate-com.vercel.app";
 
 const display = Playfair_Display({
   subsets: ["latin"],
@@ -39,6 +38,7 @@ export default function App({ Component, pageProps }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
       </Head>
+
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
         <Component {...pageProps} />

@@ -132,18 +132,16 @@ export default function SpinWidget({ city, occasion, accent = "#C89B3C", accentT
         <PlateSpinner />
       ) : (
         <>
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm font-semibold text-cream">
-              {status === "ready" && (
-                <>
-                  <span style={{ color: accentText }}>
-                    {allVenues.length} real spot{allVenues.length === 1 ? "" : "s"}
-                  </span>
-                  {` mapped here — ${eligible.length} match your filters`}
-                </>
-              )}
-              {status === "error" && "Couldn't reach the map data"}
-            </div>
+          <div className="mb-5 text-sm font-semibold text-cream">
+            {status === "ready" && (
+              <>
+                <span style={{ color: accentText }}>
+                  {allVenues.length} real spot{allVenues.length === 1 ? "" : "s"}
+                </span>
+                {` mapped here — ${eligible.length} match your filters`}
+              </>
+            )}
+            {status === "error" && "Couldn't reach the map data"}
           </div>
 
           <div className="mb-5 flex flex-wrap gap-2">

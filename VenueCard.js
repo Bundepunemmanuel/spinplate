@@ -1,12 +1,12 @@
 import CategoryIcon from "./CategoryIcon";
 import ShareChallenge from "./ShareChallenge";
 
-// Builds a small bounding box around the venue for a free OpenStreetMap
-// embed — no API key, no billing, unlike Google Maps Embed API.
 function buildOsmEmbedUrl(lat, lng) {
+  const numLat = Number(lat);
+  const numLng = Number(lng);
   const delta = 0.006;
-  const bbox = [lng - delta, lat - delta, lng + delta, lat + delta].join(",");
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
+  const bbox = [numLng - delta, numLat - delta, numLng + delta, numLat + delta].join(",");
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${numLat},${numLng}`;
 }
 
 export default function VenueCard({ venue, reason, city, occasion, poolSize, onSpinAgain, accent = "#3D1220" }) {
@@ -44,11 +44,11 @@ export default function VenueCard({ venue, reason, city, occasion, poolSize, onS
       </div>
 
       {venue.lat && venue.lng && (
-        <div className="mt-4 overflow-hidden rounded-2xl border border-wine/10">
+        <div className="mt-4 h-48 w-full overflow-hidden rounded-2xl border border-wine/10">
           <iframe
             title={`Map preview of ${venue.name}`}
             src={buildOsmEmbedUrl(venue.lat, venue.lng)}
-            className="h-40 w-full grayscale-[15%]"
+            className="h-full w-full grayscale-[15%]"
             loading="lazy"
             style={{ border: 0 }}
           />

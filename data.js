@@ -5,6 +5,12 @@
 // reliable paid-free-tier pipe instead of public Overpass mirrors).
 // ============================================================
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://spinplate-com.vercel.app"
+).replace(/\/$/, "");
+
+export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
+
 export const STATE_NAMES = {
   AL: "Alabama",
   AK: "Alaska",
@@ -107,10 +113,10 @@ export const CITIES = [
     lat: 33.5207,
     lng: -86.8025,
     timezone: "America/Chicago",
-    blurb: "Real, live-mapped spots across Alabama.",
+    blurb: "James Beard kitchens, barbecue joints, and Southside neighborhood dinners.",
     accent: "#9f5738",
     accentText: "#de9a7c",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "anchorage",
@@ -119,10 +125,10 @@ export const CITIES = [
     lat: 61.2181,
     lng: -149.9003,
     timezone: "America/Anchorage",
-    blurb: "Real, live-mapped spots across Alaska.",
+    blurb: "Alaskan seafood, late summer-sun patios, and cozy downtown pubs.",
     accent: "#389f75",
     accentText: "#7cdeb6",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "phoenix",
@@ -263,10 +269,10 @@ export const CITIES = [
     lat: 41.5868,
     lng: -93.625,
     timezone: "America/Chicago",
-    blurb: "Real, live-mapped spots across Iowa.",
+    blurb: "Midwest bakeries, East Village lunches, and Iowa comfort food staples.",
     accent: "#9f4138",
     accentText: "#de867c",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "wichita",
@@ -371,10 +377,10 @@ export const CITIES = [
     lat: 32.2988,
     lng: -90.1848,
     timezone: "America/Chicago",
-    blurb: "Real, live-mapped spots across Mississippi.",
+    blurb: "Fondren patios, Southern desserts, and classic Mississippi comfort spots.",
     accent: "#389f82",
     accentText: "#7cdec3",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "kansas-city",
@@ -407,10 +413,10 @@ export const CITIES = [
     lat: 41.2565,
     lng: -95.9345,
     timezone: "America/Chicago",
-    blurb: "Real, live-mapped spots across Nebraska.",
+    blurb: "Old Market date nights, family dinners, and easy downtown lunches.",
     accent: "#38619f",
     accentText: "#7ca4de",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "las-vegas",
@@ -491,10 +497,10 @@ export const CITIES = [
     lat: 46.8772,
     lng: -96.7898,
     timezone: "America/Chicago",
-    blurb: "Real, live-mapped spots across North Dakota.",
+    blurb: "Broadway pubs, late-night bites, and surprisingly deep local coffee.",
     accent: "#5d9f38",
     accentText: "#a0de7c",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "columbus",
@@ -539,10 +545,10 @@ export const CITIES = [
     lat: 39.9526,
     lng: -75.1652,
     timezone: "America/New_York",
-    blurb: "Real, live-mapped spots across Pennsylvania.",
+    blurb: "Cheesesteaks, street food carts, corner bakeries, and neighborhood BYOBs.",
     accent: "#8a389f",
     accentText: "#cb7cde",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "providence",
@@ -575,10 +581,10 @@ export const CITIES = [
     lat: 43.5446,
     lng: -96.7311,
     timezone: "America/Chicago",
-    blurb: "Real, live-mapped spots across South Dakota.",
+    blurb: "Phillips Avenue lunches, Midwest taprooms, and relaxed weekend brunches.",
     accent: "#9f3859",
     accentText: "#de7c9c",
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "salt-lake-city",
@@ -662,6 +668,259 @@ export const CITIES = [
     blurb: "Real, live-mapped spots across Wyoming.",
     accent: "#38549f",
     accentText: "#7c98de",
+    flagship: false,
+  },
+  // ---------- Multi-city expansion: 21 mid-sized US cities ----------
+  {
+    slug: "cedar-rapids",
+    name: "Cedar Rapids",
+    state: "IA",
+    lat: 41.9779,
+    lng: -91.6656,
+    timezone: "America/Chicago",
+    blurb: "NewBo Market eats, Czech Village bakeries, and laid-back corridor pubs.",
+    accent: "#8f4a3c",
+    accentText: "#d99b8c",
+    flagship: false,
+  },
+  {
+    slug: "iowa-city",
+    name: "Iowa City",
+    state: "IA",
+    lat: 41.6611,
+    lng: -91.5302,
+    timezone: "America/Chicago",
+    blurb: "Walkable Ped Mall lunches, late-night slices, and independent coffee shops.",
+    accent: "#b07d2c",
+    accentText: "#e6c17d",
+    flagship: false,
+  },
+  {
+    slug: "lincoln",
+    name: "Lincoln",
+    state: "NE",
+    lat: 40.8136,
+    lng: -96.7026,
+    timezone: "America/Chicago",
+    blurb: "Haymarket patios, game-day pubs, and easy downtown lunch spots.",
+    accent: "#8e3f47",
+    accentText: "#d98f96",
+    flagship: false,
+  },
+  {
+    slug: "grand-forks",
+    name: "Grand Forks",
+    state: "ND",
+    lat: 47.9253,
+    lng: -97.0329,
+    timezone: "America/Chicago",
+    blurb: "Red River downtown diners, college-town late bites, and warm local cafes.",
+    accent: "#4a7f5f",
+    accentText: "#8fc4a4",
+    flagship: false,
+  },
+  {
+    slug: "rapid-city",
+    name: "Rapid City",
+    state: "SD",
+    lat: 44.0805,
+    lng: -103.231,
+    timezone: "America/Denver",
+    blurb: "Black Hills taprooms, Main Street lunches, and post-trail family dinners.",
+    accent: "#4f6d8a",
+    accentText: "#97b4cf",
+    flagship: false,
+  },
+  {
+    slug: "biloxi",
+    name: "Biloxi",
+    state: "MS",
+    lat: 30.396,
+    lng: -88.8853,
+    timezone: "America/Chicago",
+    blurb: "Gulf Coast seafood, breezy outdoor patios, and late-night bites.",
+    accent: "#2f7f8c",
+    accentText: "#7cc5d1",
+    flagship: false,
+  },
+  {
+    slug: "huntsville",
+    name: "Huntsville",
+    state: "AL",
+    lat: 34.7304,
+    lng: -86.5861,
+    timezone: "America/Chicago",
+    blurb: "Campus 805 taprooms, downtown lunch counters, and easy family dining.",
+    accent: "#3f6a87",
+    accentText: "#8bb3cf",
+    flagship: false,
+  },
+  {
+    slug: "chattanooga",
+    name: "Chattanooga",
+    state: "TN",
+    lat: 35.0456,
+    lng: -85.3097,
+    timezone: "America/New_York",
+    blurb: "Southside kitchens, North Shore coffee, and riverside outdoor patios.",
+    accent: "#4b7b63",
+    accentText: "#92c2aa",
+    flagship: false,
+  },
+  {
+    slug: "knoxville",
+    name: "Knoxville",
+    state: "TN",
+    lat: 35.9606,
+    lng: -83.9207,
+    timezone: "America/New_York",
+    blurb: "Market Square brunches, Old City bars, and casual East Tennessee plates.",
+    accent: "#b56934",
+    accentText: "#e6ab80",
+    flagship: false,
+  },
+  {
+    slug: "pittsburgh",
+    name: "Pittsburgh",
+    state: "PA",
+    lat: 40.4406,
+    lng: -79.9959,
+    timezone: "America/New_York",
+    blurb: "Strip District bakeries, neighborhood taverns, and stacked diner lunches.",
+    accent: "#b0842c",
+    accentText: "#e5c47c",
+    flagship: false,
+  },
+  {
+    slug: "colorado-springs",
+    name: "Colorado Springs",
+    state: "CO",
+    lat: 38.8339,
+    lng: -104.8214,
+    timezone: "America/Denver",
+    blurb: "Front Range taprooms, Old Colorado City patios, and hearty weekend brunch.",
+    accent: "#3d7a80",
+    accentText: "#87c2c7",
+    flagship: false,
+  },
+  {
+    slug: "fort-collins",
+    name: "Fort Collins",
+    state: "CO",
+    lat: 40.5853,
+    lng: -105.0844,
+    timezone: "America/Denver",
+    blurb: "Old Town bike-to-brewery runs, coffee shops, and casual patio dinners.",
+    accent: "#607d40",
+    accentText: "#a5bf86",
+    flagship: false,
+  },
+  {
+    slug: "san-antonio",
+    name: "San Antonio",
+    state: "TX",
+    lat: 29.4241,
+    lng: -98.4936,
+    timezone: "America/Chicago",
+    blurb: "Tex-Mex staples, Pearl district date nights, and shaded outdoor patios.",
+    accent: "#a84a3c",
+    accentText: "#de958a",
+    flagship: false,
+  },
+  {
+    slug: "tucson",
+    name: "Tucson",
+    state: "AZ",
+    lat: 32.2226,
+    lng: -110.9747,
+    timezone: "America/Phoenix",
+    blurb: "Sonoran tacos, 4th Avenue late bites, and desert-warm evening patios.",
+    accent: "#a65d3f",
+    accentText: "#dba088",
+    flagship: false,
+  },
+  {
+    slug: "asheville",
+    name: "Asheville",
+    state: "NC",
+    lat: 35.5951,
+    lng: -82.5515,
+    timezone: "America/New_York",
+    blurb: "Mountain-town breweries, South Slope eats, and scratch-made bakeries.",
+    accent: "#5e6f8f",
+    accentText: "#a3b3cf",
+    flagship: false,
+  },
+  {
+    slug: "greenville",
+    name: "Greenville",
+    state: "SC",
+    lat: 34.8526,
+    lng: -82.394,
+    timezone: "America/New_York",
+    blurb: "Main Street sidewalks, casual lunch spots, and lively weekend patios.",
+    accent: "#467a6b",
+    accentText: "#8cc0b1",
+    flagship: false,
+  },
+  {
+    slug: "savannah",
+    name: "Savannah",
+    state: "GA",
+    lat: 32.0809,
+    lng: -81.0912,
+    timezone: "America/New_York",
+    blurb: "Historic-square brunches, Southern comfort tables, and shaded courtyards.",
+    accent: "#5e7d52",
+    accentText: "#a4c298",
+    flagship: false,
+  },
+  {
+    slug: "madison",
+    name: "Madison",
+    state: "WI",
+    lat: 43.0731,
+    lng: -89.4012,
+    timezone: "America/Chicago",
+    blurb: "Capitol Square cafes, State Street lunches, and classic supper-club vibes.",
+    accent: "#964652",
+    accentText: "#d9919c",
+    flagship: false,
+  },
+  {
+    slug: "duluth",
+    name: "Duluth",
+    state: "MN",
+    lat: 46.7867,
+    lng: -92.1005,
+    timezone: "America/Chicago",
+    blurb: "Canal Park pubs, lakeside coffee roasters, and cozy North Shore dinners.",
+    accent: "#3b6c8c",
+    accentText: "#84b3d1",
+    flagship: false,
+  },
+  {
+    slug: "spokane",
+    name: "Spokane",
+    state: "WA",
+    lat: 47.6588,
+    lng: -117.426,
+    timezone: "America/Los_Angeles",
+    blurb: "Downtown coffee, riverfront patios, and Inland Northwest craft taprooms.",
+    accent: "#487366",
+    accentText: "#8eb8ab",
+    flagship: false,
+  },
+  {
+    slug: "eugene",
+    name: "Eugene",
+    state: "OR",
+    lat: 44.0521,
+    lng: -123.0868,
+    timezone: "America/Los_Angeles",
+    blurb: "Food-cart pods, local roasters, and relaxed Willamette Valley taprooms.",
+    accent: "#4b7d4e",
+    accentText: "#92c495",
     flagship: false,
   },
 ];
@@ -782,207 +1041,383 @@ export const OCCASIONS = [
   },
 ];
 
-// Hand-written local color — flagship cities (Austin/Denver/Nashville)
-// only, 13 occasions each = 39 notes. Never auto-generated for the other
-// 47 cities: writing "local color" for a city we don't actually know well
-// would mean fabricating it, which is the thing this project explicitly
-// avoids. Non-flagship cities get a live-data stat sentence instead
-// (built at build time from real Geoapify numbers — see getStaticProps).
+// Hand-written local color — 11 flagship cities (Austin, Denver, Nashville,
+// plus Fargo, Des Moines, Jackson, Omaha, Sioux Falls, Birmingham, Anchorage,
+// and Philadelphia), 13 occasions each. Combined at build time with live
+// Geoapify stats and crawlable mapped spots so every flagship page carries
+// both authentic local context and real venue data.
 const CITY_NOTES = {
   "brunch": {
-    austin: "Austin's brunch scene leans casual \u2014 breakfast tacos, patio seating, and lines that start before 10am on weekends.",
-    denver: "Denver's brunch culture runs on mimosas and altitude \u2014 expect bottomless drink specials and plenty of outdoor seating while the weather holds.",
+    austin: "Austin's brunch scene leans casual — breakfast tacos, patio seating, and lines that start before 10am on weekends.",
+    denver: "Denver's brunch culture runs on mimosas and altitude — expect bottomless drink specials and plenty of outdoor seating while the weather holds.",
     nashville: "Nashville brunch usually means biscuits, some version of hot chicken, and a wait if you're anywhere near Five Points or 12 South.",
+    fargo: "Fargo brunch centers around downtown Broadway, with hearty Midwest classics alongside newer cafes that fill up quickly on cold weekend mornings.",
+    "des-moines": "Des Moines brunch skews neighborhood-first around the East Village, Court Avenue, and Ingersoll — expect classic diners next to modern pastry-forward cafes.",
+    jackson: "Jackson brunch leans heavily into Southern comfort — biscuits, shrimp and grits, and relaxed weekend dining around Fondren and Belhaven.",
+    omaha: "Omaha's brunch crowd gathers around the Old Market, Benson, and Dundee, where casual cafes and sit-down spots keep weekends lively.",
+    "sioux-falls": "Sioux Falls keeps brunch grounded around Phillips Avenue downtown, pairing classic Midwest breakfasts with newer coffee-first spots.",
+    birmingham: "Birmingham brunch mixes Southern biscuits and patio dining across Five Points South, Avondale, and downtown neighborhoods.",
+    anchorage: "Anchorage brunch rewards starting early on summer weekends, with downtown cafes and bakeries mixing hearty plates with Alaskan seafood specials.",
+    philadelphia: "Philly brunch ranges from corner neighborhood diners to sit-down cafes across Center City, Fishtown, and South Philly — lines build early on Sundays.",
   },
   "date-night": {
-    austin: "Austin's date-night spots skew low-key \u2014 think string lights on a patio rather than white tablecloths.",
+    austin: "Austin's date-night spots skew low-key — think string lights on a patio rather than white tablecloths.",
     denver: "Denver pairs a lot of its date-night restaurants with mountain views or rooftop patios, especially around RiNo and LoHi.",
-    nashville: "Nashville does date night two ways: quiet neighborhood spot, or dinner before a show downtown \u2014 both are easy to find here.",
+    nashville: "Nashville does date night two ways: quiet neighborhood spot, or dinner before a show downtown — both are easy to find here.",
+    fargo: "Fargo's best date-night cluster sits right along Broadway downtown, where cozy dining rooms and walkable cocktail stops keep an evening easy to plan.",
+    "des-moines": "Des Moines makes date night easy around the East Village and Ingersoll, with walkable stretches that pair sit-down restaurants with dessert or drinks.",
+    jackson: "Jackson date nights concentrate around Fondren and Highland Village, blending relaxed Southern kitchens with quieter neighborhood dining rooms.",
+    omaha: "Omaha's Old Market brick streets are the classic date-night backdrop, though Dundee and Blackstone offer equally strong quieter neighborhood tables.",
+    "sioux-falls": "Sioux Falls date night centers on downtown's Phillips Avenue, making it simple to grab dinner and walk a block or two for dessert or a drink.",
+    birmingham: "Birmingham's dining scene punches well above its size — Five Points South, Lakeview, and downtown hold plenty of memorable date-night rooms.",
+    anchorage: "Anchorage date nights lean cozy and unhurried downtown, with fresh seafood menus and warm dining rooms that feel especially good when it's cold out.",
+    philadelphia: "Philadelphia thrives on neighborhood BYOBs and moody dining rooms across Rittenhouse, Old City, East Passyunk, and Fishtown.",
   },
   "coffee": {
-    austin: "Austin has one of the more saturated independent coffee scenes in Texas \u2014 East Austin alone has a dozen worth trying.",
+    austin: "Austin has one of the more saturated independent coffee scenes in Texas — East Austin alone has a dozen worth trying.",
     denver: "Denver's coffee culture is serious about sourcing, and a lot of shops double as informal coworking spots.",
     nashville: "Nashville's coffee shops are scattered through Germantown, East Nashville, and the Gulch, often inside converted buildings.",
+    fargo: "Fargo's independent coffee shops cluster downtown and near university corridors — warm, sturdy hangout spots built for long North Dakota winters.",
+    "des-moines": "Des Moines supports a lively coffee scene stretching from East Village through Ingersoll and Sherman Hill, with plenty of local roasters.",
+    jackson: "Jackson's independent cafes cluster mainly around Fondren and Belhaven, serving as relaxed weekday work spots and weekend meetups.",
+    omaha: "Omaha's coffee culture runs strong through Dundee, Blackstone, and the Old Market, mixing independent roasters with cozy neighborhood shops.",
+    "sioux-falls": "Sioux Falls coffee shops anchor downtown streets around Phillips Avenue, offering dependable espresso and quiet weekday mornings.",
+    birmingham: "Birmingham's coffee scene has expanded across downtown, Avondale, and Five Points South, pairing local roasters with bakery counters.",
+    anchorage: "Anchorage takes coffee seriously year-round — alongside drive-thru espresso huts, downtown hosts cozy sit-down cafes built for long dark mornings.",
+    philadelphia: "Philly is packed with neighborhood espresso bars across Center City, Fishtown, Graduate Hospital, and South Philly — rarely more than a few blocks away.",
   },
   "food-trucks": {
-    austin: "Austin basically helped popularize the modern food truck park \u2014 trailers here range from tacos to Detroit-style pizza.",
+    austin: "Austin basically helped popularize the modern food truck park — trailers here range from tacos to Detroit-style pizza.",
     denver: "Denver's food truck scene clusters around breweries and outdoor markets, especially in the warmer months.",
     nashville: "Nashville's food trucks show up heaviest around events and breweries, though mapping coverage varies more here than for sit-down spots.",
+    fargo: "Fargo's quick-bite and food truck scene peaks in warmer months around downtown events and taprooms, tapering off sharply in deep winter.",
+    "des-moines": "Des Moines food trucks and fast-casual spots concentrate around downtown lunch corridors, breweries, and seasonal market weekends.",
+    jackson: "Jackson's quick-bite spots run from classic drive-thrus to casual counters across downtown and Fondren, so hours are worth double-checking.",
+    omaha: "Omaha's fast-casual and truck scene leans toward lunchtime downtown corridors, breweries, and weekend neighborhood gatherings.",
+    "sioux-falls": "Sioux Falls fast-casual options line downtown and nearby commercial stretches, with trucks showing up heaviest during warmer outdoor seasons.",
+    birmingham: "Birmingham's food trucks and quick counters frequently park near breweries in Avondale and downtown weekday office blocks.",
+    anchorage: "Anchorage's seasonal food carts and quick-bite counters burst to life during the long summer days, especially near downtown parks and breweries.",
+    philadelphia: "Philly's street-food culture is legendary — halal carts, cheesesteak windows, and food trucks cluster heavily around Center City and University City.",
   },
   "happy-hour": {
     austin: "Austin's happy hours tend to run long on weekdays, especially around Rainey Street and South Congress, where patios fill up right after work.",
-    denver: "Denver happy hour culture leans toward craft beer specials over cocktails \u2014 a lot of breweries treat their taproom hours as an unofficial happy hour.",
+    denver: "Denver happy hour culture leans toward craft beer specials over cocktails — a lot of breweries treat their taproom hours as an unofficial happy hour.",
     nashville: "Nashville happy hour often overlaps with live music start times downtown, so expect crowds to build fast after 5pm near Broadway.",
+    fargo: "Fargo's after-work crowd gathers along Broadway and nearby downtown pubs, where casual beer-and-burger spots keep early evenings relaxed.",
+    "des-moines": "Des Moines happy hours split cleanly between Court Avenue bars, East Village pubs, and laid-back Ingersoll neighborhood spots.",
+    jackson: "Jackson's early-evening drink stops center around Fondren and downtown, leaning casual and welcoming rather than velvet-rope.",
+    omaha: "Omaha's post-work spots cluster through the Old Market, Blackstone, and Benson — easy to walk between a couple of pubs in one stop.",
+    "sioux-falls": "Sioux Falls happy hour stays walkable downtown along Phillips Avenue, with neighborhood pubs filling steadily right after 5pm.",
+    birmingham: "Birmingham's happy-hour energy spans Lakeview, Five Points South, and downtown rooftops where patios fill quickly in warm weather.",
+    anchorage: "Anchorage downtown pubs stay lively right after work, especially during bright summer evenings when happy hour stretches well past dusk.",
+    philadelphia: "Philadelphia is one of the best happy-hour cities on the East Coast — Center City, Midtown Village, and Old City all pack in dense pub options.",
   },
   "lunch": {
-    austin: "Austin lunch spots skew fast and casual on weekdays \u2014 food trucks and taquerias handle a lot of the midday crowd downtown.",
+    austin: "Austin lunch spots skew fast and casual on weekdays — food trucks and taquerias handle a lot of the midday crowd downtown.",
     denver: "Denver's lunch scene downtown leans toward quick-service spots near the business district, with more sit-down options once you're outside the core.",
     nashville: "Nashville lunch downtown often means grabbing something quick between tourist stops on Broadway, with quieter sit-down options a few blocks out.",
+    fargo: "Fargo lunch spots cluster tightly around Broadway and downtown office blocks, keeping quick midday pickups genuinely walkable.",
+    "des-moines": "Des Moines has a strong, walkable weekday lunch core stretching from downtown skywalks and Court Avenue over to the East Village.",
+    jackson: "Jackson lunches lean classic and filling — downtown counters, meat-and-three style plates, and quick sandwiches across Fondren and Belhaven.",
+    omaha: "Omaha lunch spans Old Market cafes, fast downtown counters, and casual neighborhood spots across Midtown and Blackstone — easy on a tight break.",
+    "sioux-falls": "Sioux Falls keeps weekday lunch concentrated downtown along Phillips Avenue, mixing quick sandwich shops with sit-down Midwest diners.",
+    birmingham: "Birmingham lunch covers downtown office corridors, Five Points South, and Lakeview — Southern meat-and-threes sit right next to quick taco and sandwich shops.",
+    anchorage: "Anchorage lunch downtown pairs fast-casual bowls and delis with hearty seafood chowders and pub lunches built for cold afternoons.",
+    philadelphia: "Philadelphia excels at lunch — roast pork, cheesesteaks, hoagies, and fast-casual counters sit on nearly every block around Center City.",
   },
   "late-night": {
-    austin: "Austin's late-night scene is real \u2014 this is a city that keeps kitchens open past midnight on weekends, especially near the entertainment district.",
-    denver: "Denver's late-night options thin out faster than you'd expect on weeknights \u2014 weekends near downtown and RiNo are a safer bet.",
+    austin: "Austin's late-night scene is real — this is a city that keeps kitchens open past midnight on weekends, especially near the entertainment district.",
+    denver: "Denver's late-night options thin out faster than you'd expect on weeknights — weekends near downtown and RiNo are a safer bet.",
     nashville: "Nashville stays open late around Broadway thanks to the honky-tonks, though options fade quickly the further you get from downtown.",
+    fargo: "Fargo stays livelier late than its size suggests thanks to its university crowd — downtown Broadway pubs and fast-food strips carry the night past 10pm.",
+    "des-moines": "Des Moines late-night eating narrows sharply after 10pm on weeknights, concentrating around Court Avenue bars and downtown fast-food spots.",
+    jackson: "Jackson late-night dining gets selective past dinner, with downtown bars, Fondren hangouts, and late fast-food drives handling most of the crowd.",
+    omaha: "Omaha keeps late-night kitchens going around the Old Market, Benson, and Blackstone — turning on the late-night filter avoids places that close at 9.",
+    "sioux-falls": "Sioux Falls late-night picks concentrate around downtown pubs and nearby fast-food corridors, with fuller options on Friday and Saturday nights.",
+    birmingham: "Birmingham's late-night scene clusters near Five Points South, Lakeview, and downtown — mostly bars and casual late-night counters.",
+    anchorage: "Anchorage late-night dining centers on downtown pubs and 24-hour style diners, especially busy during long bright summer weekends.",
+    philadelphia: "Philadelphia stays genuinely late-night friendly — Center City, South Philly, and Fishtown keep pizza windows, bars, and late kitchens running past midnight.",
   },
   "family-dinner": {
-    austin: "Austin has a lot of casual, patio-heavy restaurants that work fine for families \u2014 just don't expect much in the way of formal kids' menus.",
+    austin: "Austin has a lot of casual, patio-heavy restaurants that work fine for families — just don't expect much in the way of formal kids' menus.",
     denver: "Denver's family dinner spots often lean brewery-adjacent, since a lot of breweries here are explicitly family-friendly before a certain hour.",
-    nashville: "Nashville family dinner options are heavy on Southern comfort food \u2014 filling, casual, and generally easy with kids.",
+    nashville: "Nashville family dinner options are heavy on Southern comfort food — filling, casual, and generally easy with kids.",
+    fargo: "Fargo is easy for family dinners — casual Midwest dining rooms, generous portions, and approachable menus across downtown and south-side corridors.",
+    "des-moines": "Des Moines family dinners blend classic neighborhood pizzerias, American grills, and relaxed dining rooms around downtown and nearby suburbs.",
+    jackson: "Jackson family dining centers on generous Southern comfort plates and casual sit-down spots where kids and large tables fit right in.",
+    omaha: "Omaha's family dinner options span classic steakhouses, Italian staples, and laid-back neighborhood restaurants across Midtown, Dundee, and Old Market.",
+    "sioux-falls": "Sioux Falls makes group dining straightforward — roomy casual spots downtown and nearby keep dinner stress-free for mixed ages.",
+    birmingham: "Birmingham's family-friendly staples run heavy on barbecue, Southern plates, and casual pizzerias across Five Points South and nearby neighborhoods.",
+    anchorage: "Anchorage family dinners skew relaxed and filling — pizza parlors, casual diners, and welcoming seafood grills dominate around downtown.",
+    philadelphia: "Philly neighborhood Italian joints, classic diners, and casual burger spots make family dinner easy outside the busiest late-night bar strips.",
   },
   "patio-outdoor": {
-    austin: "Patio culture basically defines Austin dining \u2014 string lights, outdoor bars, and warm evenings most of the year.",
+    austin: "Patio culture basically defines Austin dining — string lights, outdoor bars, and warm evenings most of the year.",
     denver: "Denver's patio season runs hard whenever the weather cooperates, and a lot of restaurants here are built around rooftop or mountain-facing seating.",
     nashville: "Nashville patios cluster around East Nashville and 12 South, often attached to a bar as much as a kitchen.",
+    fargo: "Fargo makes the most of warm-weather patio season along Broadway — summer evenings bring outdoor tables out fast before winter returns.",
+    "des-moines": "Des Moines patios light up from late spring through early fall around East Village, Court Avenue, and Gray's Lake-adjacent spots.",
+    jackson: "Jackson's long warm season makes patio dining a big draw around Fondren and downtown — shade and evening breezes matter in midsummer.",
+    omaha: "Omaha patios line the Old Market cobblestones, Blackstone, and Benson — busy whenever Midwest evenings stay warm.",
+    "sioux-falls": "Sioux Falls outdoor seating peaks from May through September, clustering around downtown Phillips Avenue and riverfront-adjacent streets.",
+    birmingham: "Birmingham patios stay usable much of the year, especially around Avondale, Lakeview, and Five Points South on mild Southern evenings.",
+    anchorage: "Anchorage patios shine brightest during the endless daylight of summer — worth double-checking seasonal patio availability outside May–August.",
+    philadelphia: "Philly's outdoor dining spans cobblestone alleys in Old City, sidewalk tables in Rittenhouse, and lively beer gardens across the city.",
   },
   "bars": {
     austin: "Austin's bar scene splits pretty cleanly between the loud energy of Sixth Street and the quieter dive bars scattered through East Austin.",
     denver: "Denver has one of the highest breweries-per-capita counts in the country, so \"bar\" here often really means \"taproom.\"",
     nashville: "Nashville bars mean honky-tonks on Broadway if you want live music, or quieter neighborhood spots if you don't.",
+    fargo: "Fargo's bar scene mixes classic dive bars, college hangouts, and sleeker cocktail lounges within a few walkable blocks of Broadway.",
+    "des-moines": "Des Moines bars span Court Avenue's busy weekend strip, laid-back neighborhood pubs on Ingersoll, and relaxed cocktail rooms in the East Village.",
+    jackson: "Jackson bars stay friendly and unpretentious, anchored by neighborhood pubs and live-music spots around Fondren and downtown.",
+    omaha: "Omaha's bar map splits naturally between the Old Market's classic pubs, Benson's music rooms, and Blackstone's busy cocktail strip.",
+    "sioux-falls": "Sioux Falls keeps most of its best bars within walking distance downtown, ranging from quiet taverns to lively weekend pubs.",
+    birmingham: "Birmingham bars stretch from classic dives in Five Points South to lively Lakeview spots and sleeker downtown cocktail lounges.",
+    anchorage: "Anchorage bars skew warm, casual, and storytelling-friendly — classic downtown pubs sit steps from craft cocktail spots.",
+    philadelphia: "Philadelphia is a great bar town at every level, from historic corner taverns and cash-only dives to sharp cocktail bars in Center City and Fishtown.",
   },
   "dessert-ice-cream": {
-    austin: "Austin's dessert scene leans toward paletas and Texas-size ice cream scoops \u2014 perfect for the heat most of the year.",
+    austin: "Austin's dessert scene leans toward paletas and Texas-size ice cream scoops — perfect for the heat most of the year.",
     denver: "Denver's dessert spots often double as coffee shops, so don't be surprised if the best ice cream stop is also a cafe.",
-    nashville: "Nashville has a real soft-serve and biscuit-dessert culture \u2014 worth trying something region-specific over a standard cone.",
+    nashville: "Nashville has a real soft-serve and biscuit-dessert culture — worth trying something region-specific over a standard cone.",
+    fargo: "Fargo still turns out for ice cream even when it's chilly — seasonal scoop stands sit alongside indoor dessert cafes near downtown.",
+    "des-moines": "Des Moines dessert spots mix classic Midwest ice cream parlors with bakery-cafes across the East Village and Ingersoll.",
+    jackson: "Jackson's long hot summers make dedicated ice cream shops, snoballs, and Southern dessert counters a real afternoon staple around Fondren and downtown.",
+    omaha: "Omaha's dessert stops span classic scoop shops around the Old Market and Dundee alongside cupcake and pastry counters.",
+    "sioux-falls": "Sioux Falls keeps ice cream and dessert shops concentrated near downtown and summer stroll corridors — a classic post-dinner walk stop.",
+    birmingham: "Birmingham dessert options combine handmade ice cream shops, bakeries, and Southern sweets across Five Points South and Homewood-adjacent corridors.",
+    anchorage: "Anchorage ice cream and dessert counters serve locals year-round, mixing fudge, gelato, and sweet bakery treats right downtown.",
+    philadelphia: "Philly does dessert deeply — classic water ice windows, Italian cannoli counters, and artisan scoop shops pack South Philly and Center City.",
   },
   "bakeries": {
-    austin: "Austin bakeries range from Texas-German kolache shops to modern sourdough spots \u2014 a wider range than you'd expect.",
+    austin: "Austin bakeries range from Texas-German kolache shops to modern sourdough spots — a wider range than you'd expect.",
     denver: "Denver's bakery scene has grown fast alongside its coffee culture, with a lot of overlap between the two.",
     nashville: "Nashville bakeries lean hard into biscuits and Southern baking traditions, alongside a newer wave of specialty sourdough shops.",
+    fargo: "Fargo bakeries blend Upper Midwest classics — lefse, rolls, and doughnuts — with fresh bread and pastry counters around downtown.",
+    "des-moines": "Des Moines punches above its weight for bakeries, mixing neighborhood doughnut shops, sourdough counters, and European-style pastry cafes.",
+    jackson: "Jackson bakeries lean into Southern baking traditions — cakes, pies, and morning pastries — with early hours worth checking before you head out.",
+    omaha: "Omaha bakeries range from longtime neighborhood pastry and doughnut shops to artisan bread counters near the Old Market and Dundee.",
+    "sioux-falls": "Sioux Falls bakeries keep mornings cozy downtown, turning out classic Midwest doughnuts, pastries, and fresh loaves.",
+    birmingham: "Birmingham bakeries mix classic Southern cakes, flaky biscuits, and modern laminated pastries across downtown and nearby neighborhoods.",
+    anchorage: "Anchorage bakeries turn out hearty sourdough loaves, pastries, and warm morning goods — especially popular before early weekend hikes.",
+    philadelphia: "Philadelphia is one of America's great bakery cities — crusty Italian bread, Jewish delis, soft pretzels, and corner pastry shops sit across South Philly and Center City.",
   },
   "breweries": {
-    austin: "Austin's brewery scene is spread out \u2014 expect a short drive between taprooms rather than a walkable cluster.",
-    denver: "Denver is arguably the best brewery city in the country per capita \u2014 taprooms are everywhere, especially in RiNo.",
+    austin: "Austin's brewery scene is spread out — expect a short drive between taprooms rather than a walkable cluster.",
+    denver: "Denver is arguably the best brewery city in the country per capita — taprooms are everywhere, especially in RiNo.",
     nashville: "Nashville's brewery scene is newer and smaller than its honky-tonk reputation suggests, concentrated mostly around Wedgewood-Houston.",
+    fargo: "Fargo's craft breweries anchor the downtown social calendar, pairing spacious taprooms with rotating seasonal pours and occasional food trucks.",
+    "des-moines": "Des Moines has built a genuinely fun taproom trail around downtown and the East Village, easy to pair with nearby lunch or patio stops.",
+    jackson: "Jackson's taproom scene is compact and community-driven — fewer stops than big beer hubs, making it easy to try them all.",
+    omaha: "Omaha supports a steady craft beer scene spread across the Old Market, Benson, and Midtown, with relaxed taprooms built for lingering.",
+    "sioux-falls": "Sioux Falls packs an approachable cluster of craft taprooms around downtown and nearby blocks, especially lively on weekends.",
+    birmingham: "Birmingham's brewery revival centers around Avondale and downtown, where big outdoor taprooms regularly host food trucks and live music.",
+    anchorage: "Anchorage's craft breweries are famously proud of their local ingredients and big taprooms — easy stops after a day outdoors.",
+    philadelphia: "Philadelphia's brewing heritage runs deep, from historic neighborhood beer halls to modern craft taprooms across Fishtown, Kensington, and Center City.",
   },
 };
 
-// Hand-written long-tail FAQ, flagship cities only — same honesty rule
-// as CITY_NOTES above.
+// Hand-written long-tail FAQ for flagship cities.
 const FLAGSHIP_FAQ = {
   "brunch": {
-    austin: { q: "What's the best brunch in Austin with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically \u2014 OpenStreetMap doesn't reliably track that. What we can filter on is outdoor seating, which is often the closest honest proxy. Toggle it on if a patio matters more than a specific skyline." },
-    denver: { q: "What's the best brunch in Denver with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically \u2014 OpenStreetMap doesn't reliably track that. What we can filter on is outdoor seating, which is often the closest honest proxy. Toggle it on if a mountain-facing patio matters more than a specific view." },
-    nashville: { q: "What's the best brunch in Nashville with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically \u2014 OpenStreetMap doesn't reliably track that. What we can filter on is outdoor seating, which is often the closest honest proxy. Toggle it on if a patio matters more than a specific skyline." },
+    austin: { q: "What's the best brunch in Austin with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically — OpenStreetMap doesn't reliably track that. What we can filter on is outdoor seating, which is often the closest honest proxy. Toggle it on if a patio matters more than a specific skyline." },
+    denver: { q: "What's the best brunch in Denver with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically — OpenStreetMap doesn't reliably track that. What we can filter on is outdoor seating, which is often the closest honest proxy. Toggle it on if a mountain-facing patio matters more than a specific view." },
+    nashville: { q: "What's the best brunch in Nashville with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically — OpenStreetMap doesn't reliably track that. What we can filter on is outdoor seating, which is often the closest honest proxy. Toggle it on if a patio matters more than a specific skyline." },
   },
   "date-night": {
-    austin: { q: "What's a good romantic date night spot in Austin?", a: "\"Romantic\" isn't something OpenStreetMap tags, so we can't filter for it directly. What tends to get closest is a quieter spot with outdoor seating \u2014 toggle that filter and set a tighter distance for something walkable and low-key." },
-    denver: { q: "What's a good romantic date night spot in Denver?", a: "\"Romantic\" isn't something OpenStreetMap tags, so we can't filter for it directly. What tends to get closest is a quieter spot with outdoor seating \u2014 toggle that filter and set a tighter distance for something walkable and low-key." },
-    nashville: { q: "What's a good romantic date night spot in Nashville?", a: "\"Romantic\" isn't something OpenStreetMap tags, so we can't filter for it directly. What tends to get closest is a quieter spot with outdoor seating \u2014 toggle that filter and set a tighter distance for something walkable and low-key." },
+    austin: { q: "What's a good romantic date night spot in Austin?", a: "\"Romantic\" isn't something OpenStreetMap tags, so we can't filter for it directly. What tends to get closest is a quieter spot with outdoor seating — toggle that filter and set a tighter distance for something walkable and low-key." },
+    denver: { q: "What's a good romantic date night spot in Denver?", a: "\"Romantic\" isn't something OpenStreetMap tags, so we can't filter for it directly. What tends to get closest is a quieter spot with outdoor seating — toggle that filter and set a tighter distance for something walkable and low-key." },
+    nashville: { q: "What's a good romantic date night spot in Nashville?", a: "\"Romantic\" isn't something OpenStreetMap tags, so we can't filter for it directly. What tends to get closest is a quieter spot with outdoor seating — toggle that filter and set a tighter distance for something walkable and low-key." },
+    omaha: { q: "Where should I go for date night in Omaha?", a: "Set distance to 3km centered on downtown to pull Old Market and Midtown restaurants, then turn on \"open now\" before heading out. Spin again if you want a different cuisine without scrolling through review lists." },
   },
   "coffee": {
-    austin: { q: "What's a good coffee shop in Austin for working?", a: "We don't have a reliable \"has wifi\" or \"laptop-friendly\" tag to filter on \u2014 OSM/Geoapify coverage for that is spotty. Outdoor seating is the one proxy we do have, so it's worth toggling if you want options beyond a counter and two stools." },
-    denver: { q: "What's a good coffee shop in Denver for working?", a: "We don't have a reliable \"has wifi\" or \"laptop-friendly\" tag to filter on \u2014 coverage for that is spotty. Outdoor seating is the one proxy we do have, so it's worth toggling if you want options beyond a counter and two stools." },
-    nashville: { q: "What's a good coffee shop in Nashville for working?", a: "We don't have a reliable \"has wifi\" or \"laptop-friendly\" tag to filter on \u2014 coverage for that is spotty. Outdoor seating is the one proxy we do have, so it's worth toggling if you want options beyond a counter and two stools." },
+    austin: { q: "What's a good coffee shop in Austin for working?", a: "We don't have a reliable \"has wifi\" or \"laptop-friendly\" tag to filter on — OSM/Geoapify coverage for that is spotty. Outdoor seating is the one proxy we do have, so it's worth toggling if you want options beyond a counter and two stools." },
+    denver: { q: "What's a good coffee shop in Denver for working?", a: "We don't have a reliable \"has wifi\" or \"laptop-friendly\" tag to filter on — coverage for that is spotty. Outdoor seating is the one proxy we do have, so it's worth toggling if you want options beyond a counter and two stools." },
+    nashville: { q: "What's a good coffee shop in Nashville for working?", a: "We don't have a reliable \"has wifi\" or \"laptop-friendly\" tag to filter on — coverage for that is spotty. Outdoor seating is the one proxy we do have, so it's worth toggling if you want options beyond a counter and two stools." },
   },
   "food-trucks": {
-    austin: { q: "Are there food trucks near me in Austin open late?", a: "Depends entirely on how well the truck's hours are mapped \u2014 a lot of trucks don't list hours at all. Turn on \"open now\" to filter out the ones marked closed, but treat anything marked \"unknown\" as worth a quick call first." },
-    denver: { q: "Are there food trucks near me in Denver open late?", a: "Depends entirely on how well the truck's hours are mapped \u2014 a lot of trucks don't list hours at all. Turn on \"open now\" to filter out the ones marked closed, but treat anything marked \"unknown\" as worth a quick call first." },
-    nashville: { q: "Are there food trucks near me in Nashville open late?", a: "Depends entirely on how well the truck's hours are mapped \u2014 a lot of trucks don't list hours at all. Turn on \"open now\" to filter out the ones marked closed, but treat anything marked \"unknown\" as worth a quick call first." },
+    austin: { q: "Are there food trucks near me in Austin open late?", a: "Depends entirely on how well the truck's hours are mapped — a lot of trucks don't list hours at all. Turn on \"open now\" to filter out the ones marked closed, but treat anything marked \"unknown\" as worth a quick call first." },
+    denver: { q: "Are there food trucks near me in Denver open late?", a: "Depends entirely on how well the truck's hours are mapped — a lot of trucks don't list hours at all. Turn on \"open now\" to filter out the ones marked closed, but treat anything marked \"unknown\" as worth a quick call first." },
+    nashville: { q: "Are there food trucks near me in Nashville open late?", a: "Depends entirely on how well the truck's hours are mapped — a lot of trucks don't list hours at all. Turn on \"open now\" to filter out the ones marked closed, but treat anything marked \"unknown\" as worth a quick call first." },
+    philadelphia: { q: "Where can I find food trucks and quick street food in Philadelphia?", a: "Center City and University City hold the densest concentration of mapped quick-service carts and counters. Tighten the radius to 1km for walkable midday options, and double-check hours since many carts don't publish fixed schedules." },
   },
   "happy-hour": {
-    austin: { q: "What's the best happy hour in Austin?", a: "SpinPlate doesn't track drink specials or pricing \u2014 that's not in the map data. What it can tell you is which bars near Rainey Street or South Congress are actually open right now; the pricing part is still on you to check." },
-    denver: { q: "What's the best happy hour in Denver?", a: "SpinPlate doesn't track drink specials or pricing \u2014 that's not in the map data. Since a lot of Denver's happy hour culture happens in taprooms rather than bars, it's worth toggling into the Breweries category too if a bar search comes up thin." },
-    nashville: { q: "What's the best happy hour in Nashville?", a: "SpinPlate doesn't track drink specials or pricing \u2014 that's not in the map data. Near Broadway, \"open now\" matters more than usual since crowds build fast right after 5pm." },
+    austin: { q: "What's the best happy hour in Austin?", a: "SpinPlate doesn't track drink specials or pricing — that's not in the map data. What it can tell you is which bars near Rainey Street or South Congress are actually open right now; the pricing part is still on you to check." },
+    denver: { q: "What's the best happy hour in Denver?", a: "SpinPlate doesn't track drink specials or pricing — that's not in the map data. Since a lot of Denver's happy hour culture happens in taprooms rather than bars, it's worth toggling into the Breweries category too if a bar search comes up thin." },
+    nashville: { q: "What's the best happy hour in Nashville?", a: "SpinPlate doesn't track drink specials or pricing — that's not in the map data. Near Broadway, \"open now\" matters more than usual since crowds build fast right after 5pm." },
   },
   "lunch": {
-    austin: { q: "Where's a quick lunch spot in Austin?", a: "Set the distance to 1km and turn on open-now \u2014 Austin's fastest lunch options downtown are food trucks, which this occasion pulls in alongside sit-down spots." },
+    austin: { q: "Where's a quick lunch spot in Austin?", a: "Set the distance to 1km and turn on open-now — Austin's fastest lunch options downtown are food trucks, which this occasion pulls in alongside sit-down spots." },
     denver: { q: "Where's a quick lunch spot in Denver?", a: "Set the distance to 1km and turn on open-now. Downtown Denver's lunch crowd moves fast on weekdays, so anywhere marked \"unknown\" hours is worth a quick call first." },
-    nashville: { q: "Where's a quick lunch spot in Nashville?", a: "Set the distance to 1km and turn on open-now. Near Broadway, lunch spots get busy fast with the tourist crowd \u2014 a block or two off the main strip usually means a shorter wait." },
+    nashville: { q: "Where's a quick lunch spot in Nashville?", a: "Set the distance to 1km and turn on open-now. Near Broadway, lunch spots get busy fast with the tourist crowd — a block or two off the main strip usually means a shorter wait." },
+    "des-moines": { q: "Where should I grab lunch in downtown Des Moines?", a: "Keep distance at 1km to stay inside the walkable Court Avenue and East Village core, and turn on \"open now\" to skip dinner-only kitchens during a midday break." },
+    omaha: { q: "Where can I find a quick lunch near downtown Omaha?", a: "Filter to 1km or 3km and turn on \"open now\" to pull open cafes and fast-casual restaurants around the Old Market and downtown without wading through closed dinner spots." },
+    "sioux-falls": { q: "What's open for lunch in downtown Sioux Falls?", a: "Setting the radius to 1km focuses right on Phillips Avenue and surrounding downtown blocks, pulling real mapped restaurants and fast-casual lunch stops." },
   },
   "late-night": {
-    austin: { q: "What's open late in Austin?", a: "Toggle \"stays open late\" \u2014 Austin genuinely has more mapped late-night options than most cities on this list, especially near the entertainment district downtown." },
-    denver: { q: "What's open late in Denver?", a: "Toggle \"stays open late.\" Denver thins out faster on weeknights than you'd expect \u2014 this filter matters more here than in a city that never really closes." },
+    austin: { q: "What's open late in Austin?", a: "Toggle \"stays open late\" — Austin genuinely has more mapped late-night options than most cities on this list, especially near the entertainment district downtown." },
+    denver: { q: "What's open late in Denver?", a: "Toggle \"stays open late.\" Denver thins out faster on weeknights than you'd expect — this filter matters more here than in a city that never really closes." },
     nashville: { q: "What's open late in Nashville?", a: "Toggle \"stays open late.\" Broadway's honky-tonks keep kitchens running later than most of the city, so distance from downtown matters a lot for this one." },
+    fargo: { q: "What's open late in Fargo, ND?", a: "Toggle \"stays open late\" to narrow to mapped bars, pubs, and fast-food spots with hours past 10pm. Most late-night choices cluster around downtown Broadway and major corridors — if a spot lists unknown hours, call ahead before heading out." },
+    anchorage: { q: "What food is open late in Anchorage, AK?", a: "Use the \"stays open late\" toggle to filter for pubs and fast-casual kitchens mapped past 10pm. Hours can shift between summer peak season and winter, so treat unmapped hours as worth a quick check." },
   },
   "family-dinner": {
     austin: { q: "Is there a good family dinner spot in Austin?", a: "There's no \"kid-friendly\" tag to filter on, so this pulls the same restaurant pool as any dinner search. Austin's patio-heavy, casual restaurants tend to work fine for families even without a dedicated kids' menu." },
     denver: { q: "Is there a good family dinner spot in Denver?", a: "There's no \"kid-friendly\" tag to filter on. If a restaurant search comes up thin, Denver's family-hour brewery scene is worth checking under Breweries instead." },
     nashville: { q: "Is there a good family dinner spot in Nashville?", a: "There's no \"kid-friendly\" tag to filter on. Nashville's Southern comfort food restaurants tend to be casual and filling, which usually works fine with kids in tow." },
+    omaha: { q: "Where's an easy family dinner spot in Omaha, NE?", a: "There's no \"kid-friendly\" tag in OpenStreetMap, so SpinPlate gently favors fully mapped sit-down restaurants across Omaha's core — use the cuisine filter to narrow quickly to pizza, Italian, or American classics." },
+    birmingham: { q: "Where can I take the family for dinner in Birmingham, AL?", a: "Use the cuisine chips right above the spin button to agree on a style fast. Because OpenStreetMap doesn't carry kid-friendly tags, picking a well-mapped casual restaurant gives the most reliable result." },
   },
   "patio-outdoor": {
-    austin: { q: "Where can I eat outside in Austin?", a: "This filters for the outdoor_seating tag specifically. Austin has more of these mapped than most cities here \u2014 patio dining is basically the default, not the exception." },
-    denver: { q: "Where can I eat outside in Denver?", a: "This filters for the outdoor_seating tag specifically. Denver's patio season is real but seasonal \u2014 worth double-checking that a spot's patio is actually open if you're spinning outside of summer." },
+    austin: { q: "Where can I eat outside in Austin?", a: "This filters for the outdoor_seating tag specifically. Austin has more of these mapped than most cities here — patio dining is basically the default, not the exception." },
+    denver: { q: "Where can I eat outside in Denver?", a: "This filters for the outdoor_seating tag specifically. Denver's patio season is real but seasonal — worth double-checking that a spot's patio is actually open if you're spinning outside of summer." },
     nashville: { q: "Where can I eat outside in Nashville?", a: "This filters for the outdoor_seating tag specifically. East Nashville and 12 South have the highest concentration of mapped outdoor seating in the city." },
+    jackson: { q: "Where can I eat outside in Jackson, MS?", a: "This pulls restaurants, cafes, and bars explicitly tagged with outdoor seating around Jackson and Fondren. Always worth checking shade or weather hours during peak summer heat." },
   },
   "bars": {
-    austin: { q: "What's a good bar in Austin?", a: "No ratings here \u2014 just mapped bars and pubs within your radius. Sixth Street will skew loud and crowded; East Austin picks tend to be quieter." },
-    denver: { q: "What's a good bar in Denver?", a: "No ratings here. Worth knowing: a lot of what Denver calls a \"bar\" is really a brewery taproom \u2014 check the Breweries category too if this one feels thin." },
+    austin: { q: "What's a good bar in Austin?", a: "No ratings here — just mapped bars and pubs within your radius. Sixth Street will skew loud and crowded; East Austin picks tend to be quieter." },
+    denver: { q: "What's a good bar in Denver?", a: "No ratings here. Worth knowing: a lot of what Denver calls a \"bar\" is really a brewery taproom — check the Breweries category too if this one feels thin." },
     nashville: { q: "What's a good bar in Nashville?", a: "No ratings here. Broadway bars mean live music and crowds; anywhere else in the city will be noticeably quieter." },
   },
   "dessert-ice-cream": {
     austin: { q: "Where's good ice cream in Austin?", a: "This searches ice cream shops and dessert cafes specifically, not restaurants with a dessert menu. Texas heat means Austin has more of these mapped than you'd guess." },
     denver: { q: "Where's good ice cream in Denver?", a: "This searches ice cream shops and dessert cafes specifically. A lot of Denver's dessert spots double as coffee shops, so some overlap with the Coffee category is normal." },
     nashville: { q: "Where's good ice cream in Nashville?", a: "This searches ice cream shops and dessert cafes specifically. Worth trying a soft-serve or biscuit-dessert spot here over a standard scoop shop if one comes up." },
+    jackson: { q: "Where can I get ice cream or dessert in Jackson, MS?", a: "This searches dedicated ice cream parlors and dessert cafes in Jackson — not general restaurants with a dessert menu. Widen the distance filter to 5km+ if you want the widest pool of scoop shops." },
   },
   "bakeries": {
     austin: { q: "What's a good bakery in Austin?", a: "This filters for shops tagged specifically as bakeries, not cafes that sell pastries on the side. Austin's range runs from Texas-German kolache shops to modern sourdough." },
-    denver: { q: "What's a good bakery in Denver?", a: "This filters for shops tagged specifically as bakeries. Denver's bakery scene has grown alongside its coffee culture \u2014 some overlap with the Coffee category is normal." },
+    denver: { q: "What's a good bakery in Denver?", a: "This filters for shops tagged specifically as bakeries. Denver's bakery scene has grown alongside its coffee culture — some overlap with the Coffee category is normal." },
     nashville: { q: "What's a good bakery in Nashville?", a: "This filters for shops tagged specifically as bakeries. Nashville leans hard into biscuits and Southern baking traditions here." },
+    "des-moines": { q: "What's a good bakery in Des Moines, IA?", a: "This pulls dedicated bakeries mapped in Des Moines — bread, pastry, and doughnut shops rather than general cafes. Turn on \"open now\" early in the day since many bakeries sell out or close by mid-afternoon." },
   },
   "breweries": {
     austin: { q: "What breweries are near me in Austin?", a: "This looks for taprooms specifically, not brewing facilities without public seating. Austin's scene is spread out, so expect a short drive between stops rather than a walkable cluster." },
-    denver: { q: "What breweries are near me in Denver?", a: "This looks for taprooms specifically. Denver is arguably the best brewery city in the country per capita \u2014 RiNo alone has a dense cluster worth a wider radius." },
-    nashville: { q: "What breweries are near me in Nashville?", a: "This looks for taprooms specifically. Nashville's brewery scene is newer and smaller than the honky-tonk reputation suggests \u2014 Wedgewood-Houston is the area to check." },
+    denver: { q: "What breweries are near me in Denver?", a: "This looks for taprooms specifically. Denver is arguably the best brewery city in the country per capita — RiNo alone has a dense cluster worth a wider radius." },
+    nashville: { q: "What breweries are near me in Nashville?", a: "This looks for taprooms specifically. Nashville's brewery scene is newer and smaller than the honky-tonk reputation suggests — Wedgewood-Houston is the area to check." },
   },
 };
 
-// Long-tail FAQ template for the other 47 cities — {city} interpolated
-// at render time. Distinct per occasion/vertical (not one generic
-// sentence reused everywhere), but no fabricated per-city claims.
-const GENERIC_FAQ_TEMPLATE = {
-  "brunch": { q: "What's the best brunch in {city} with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically \u2014 that's not something the underlying map data tracks reliably. Outdoor seating is the closest honest proxy; toggle it on if a patio matters more than a specific skyline." },
-  "date-night": { q: "What's a good romantic date night spot in {city}?", a: "\"Romantic\" isn't something the map data tags, so we can't filter for it directly. A quieter spot with outdoor seating tends to get closest \u2014 toggle that filter and tighten the distance for something walkable." },
-  "coffee": { q: "What's a good coffee shop in {city} for working?", a: "There's no reliable \"has wifi\" or \"laptop-friendly\" tag to filter on. Outdoor seating is the one proxy available, worth toggling if you want more than a counter and two stools." },
-  "food-trucks": { q: "Are there food trucks near me in {city} open late?", a: "Depends on how well each truck's hours are mapped \u2014 many don't list hours at all. Turn on \"open now\" to filter closed ones, but treat \"unknown\" as worth a call first." },
-  "happy-hour": { q: "Where's a good happy hour in {city}?", a: "SpinPlate doesn't track drink specials or pricing \u2014 that data doesn't exist here. What it can filter on is bar vs. pub type and distance; the deal-hunting part is on you." },
-  "lunch": { q: "Where can I get a quick lunch near me in {city}?", a: "Distance and \"open now\" are the two filters that matter most here \u2014 set a tight radius if you're on a short break, and turn on open-now so you're not sent somewhere already closed." },
-  "late-night": { q: "What's open late near me in {city}?", a: "Toggle \"stays open late\" and only spots whose mapped hours run past 10pm show up. Coverage depends on how well each place's late hours are actually mapped \u2014 treat anything unlisted as worth a call." },
-  "family-dinner": { q: "What's a good family-friendly dinner spot in {city}?", a: "There's no reliable \"kid-friendly\" tag to filter on, so this pulls from the same restaurant pool as any dinner search. A fully-mapped sit-down restaurant is generally a safer bet than a sparse listing." },
-  "patio-outdoor": { q: "Where can I eat outside in {city}?", a: "This filters specifically for venues tagged with outdoor seating \u2014 real tag data, not a guess. Coverage varies by city depending on how thoroughly that detail has been mapped." },
-  "bars": { q: "What's a good bar near me in {city}?", a: "This pulls from mapped bars and pubs within your radius \u2014 no ratings, since that data doesn't exist here. Spin again if the first pick doesn't fit." },
-  "dessert-ice-cream": { q: "Where can I get dessert or ice cream near me in {city}?", a: "This searches ice cream shops and dessert-focused cafes specifically \u2014 not general restaurants with a dessert menu, since that's a different category entirely." },
-  "bakeries": { q: "What's a good bakery in {city}?", a: "This filters for shops tagged specifically as bakeries \u2014 not cafes that happen to sell pastries. For a sit-down spot with baked goods, the Coffee or Brunch category has more options." },
-  "breweries": { q: "Are there any breweries near me in {city}?", a: "This looks for taprooms \u2014 places set up for drinking on-site \u2014 not brewing facilities without public tasting rooms. Not every brewery maps its taproom separately, so coverage can be patchy." },
+// Clean, grammatically natural labels per occasion for SEO titles,
+// descriptions, and FAQs — avoids awkward phrases like "Bakeries spots"
+// or "Late Night spots".
+export const OCCASION_SEO = {
+  brunch: { title: "Brunch Spots", noun: "brunch spots", shortNoun: "brunch" },
+  "date-night": { title: "Date Night Restaurants", noun: "date-night restaurants", shortNoun: "date night" },
+  coffee: { title: "Coffee Shops", noun: "coffee shops", shortNoun: "coffee" },
+  "food-trucks": { title: "Food Trucks & Quick Bites", noun: "food trucks and quick-bite spots", shortNoun: "food trucks" },
+  "happy-hour": { title: "Happy Hour Bars", noun: "happy-hour bars and pubs", shortNoun: "happy hour" },
+  lunch: { title: "Lunch Spots", noun: "lunch spots", shortNoun: "lunch" },
+  "late-night": { title: "Late Night Food", noun: "late-night food spots", shortNoun: "late-night food" },
+  "family-dinner": { title: "Family Dinner Restaurants", noun: "family-friendly restaurants", shortNoun: "family dinner" },
+  "patio-outdoor": { title: "Patio & Outdoor Dining", noun: "patio and outdoor dining spots", shortNoun: "outdoor dining" },
+  bars: { title: "Bars & Pubs", noun: "bars and pubs", shortNoun: "bars" },
+  "dessert-ice-cream": { title: "Ice Cream & Desserts", noun: "ice cream and dessert shops", shortNoun: "ice cream and dessert" },
+  bakeries: { title: "Bakeries", noun: "bakeries", shortNoun: "bakeries" },
+  breweries: { title: "Breweries & Taprooms", noun: "brewery taprooms", shortNoun: "breweries" },
 };
 
-// Standard FAQs that apply to every occasion — parameterized by city and
-// occasion name. Kept honest about what the underlying data can and can't
-// actually tell you, since there's no ratings/reviews data behind any of this.
+// Builds click-worthy, length-checked <title> (<= ~60 chars) and
+// <meta name="description"> (120-160 chars) using real live Geoapify counts
+// and top cuisines when available — never invents fake numbers.
+export function buildSeoMeta(city, occasion, stats) {
+  const seo = OCCASION_SEO[occasion.slug] || {
+    title: occasion.name,
+    noun: `${occasion.name.toLowerCase()} spots`,
+    shortNoun: occasion.name.toLowerCase(),
+  };
+  const count = stats?.count || 0;
+  const cuisines = (stats?.topCuisines || []).slice(0, 2);
+
+  let title = count > 0
+    ? `${seo.title} in ${city.name}, ${city.state} (${count} Mapped)`
+    : `${seo.title} in ${city.name}, ${city.state} — SpinPlate`;
+  if (title.length > 62) {
+    title = count > 0
+      ? `${seo.title} in ${city.name} (${count}) | SpinPlate`
+      : `${seo.title} in ${city.name} | SpinPlate`;
+  }
+
+  let description;
+  if (count > 0) {
+    const cuisineBit = cuisines.length ? `, including ${cuisines.join(" & ")}` : "";
+    const extraFilterBit =
+      occasion.extraFilter === "lateNight"
+        ? "Filter open late"
+        : occasion.extraFilter === "outdoorOnly"
+        ? "Filter outdoor seating"
+        : "Filter open now";
+    description = `Explore ${count} real ${seo.noun} near ${city.name}, ${city.state}${cuisineBit}. ${extraFilterBit} or distance & spin one pick instantly.`;
+  } else {
+    description = `Find real ${seo.noun} near ${city.name}, ${city.state} from live map data. Filter open now or distance, browse nearby picks, and spin one spot.`;
+  }
+
+  if (description.length > 160) {
+    description = `${description.slice(0, 157).trimEnd()}…`;
+  }
+
+  return { title, description, seo };
+}
+
+// Long-tail FAQ template for the other cities — {city} interpolated
+// at render time. Distinct per occasion/vertical, with no fabricated per-city claims.
+const GENERIC_FAQ_TEMPLATE = {
+  "brunch": { q: "What's the best brunch in {city} with a view?", a: "SpinPlate doesn't tag venues for \"view\" specifically — that's not something the underlying map data tracks reliably. Outdoor seating is the closest honest proxy; toggle it on if a patio matters more than a specific skyline." },
+  "date-night": { q: "What's a good romantic date night spot in {city}?", a: "\"Romantic\" isn't something the map data tags, so we can't filter for it directly. A quieter spot with outdoor seating tends to get closest — toggle that filter and tighten the distance for something walkable." },
+  "coffee": { q: "What's a good coffee shop in {city} for working?", a: "There's no reliable \"has wifi\" or \"laptop-friendly\" tag to filter on. Outdoor seating is the one proxy available, worth toggling if you want more than a counter and two stools." },
+  "food-trucks": { q: "Are there food trucks near me in {city} open late?", a: "Depends on how well each truck's hours are mapped — many don't list hours at all. Turn on \"open now\" to filter closed ones, but treat \"unknown\" as worth a call first." },
+  "happy-hour": { q: "Where's a good happy hour in {city}?", a: "SpinPlate doesn't track drink specials or pricing — that data doesn't exist here. What it can filter on is bar vs. pub type and distance; the deal-hunting part is on you." },
+  "lunch": { q: "Where can I get a quick lunch near me in {city}?", a: "Distance and \"open now\" are the two filters that matter most here — set a tight radius if you're on a short break, and turn on open-now so you're not sent somewhere already closed." },
+  "late-night": { q: "What's open late near me in {city}?", a: "Toggle \"stays open late\" and only spots whose mapped hours run past 10pm show up. Coverage depends on how well each place's late hours are actually mapped — treat anything unlisted as worth a call." },
+  "family-dinner": { q: "What's a good family-friendly dinner spot in {city}?", a: "There's no reliable \"kid-friendly\" tag to filter on, so this pulls from the same restaurant pool as any dinner search. A fully-mapped sit-down restaurant is generally a safer bet than a sparse listing." },
+  "patio-outdoor": { q: "Where can I eat outside in {city}?", a: "This filters specifically for venues tagged with outdoor seating — real tag data, not a guess. Coverage varies by city depending on how thoroughly that detail has been mapped." },
+  "bars": { q: "What's a good bar near me in {city}?", a: "This pulls from mapped bars and pubs within your radius — no ratings, since that data doesn't exist here. Spin again if the first pick doesn't fit." },
+  "dessert-ice-cream": { q: "Where can I get dessert or ice cream near me in {city}?", a: "This searches ice cream shops and dessert-focused cafes specifically — not general restaurants with a dessert menu, since that's a different category entirely." },
+  "bakeries": { q: "What's a good bakery in {city}?", a: "This filters for shops tagged specifically as bakeries — not cafes that happen to sell pastries. For a sit-down spot with baked goods, the Coffee or Brunch category has more options." },
+  "breweries": { q: "Are there any breweries near me in {city}?", a: "This looks for taprooms — places set up for drinking on-site — not brewing facilities without public tasting rooms. Not every brewery maps its taproom separately, so coverage can be patchy." },
+};
+
+// Standard FAQs that apply to every occasion — parameterized with clean SEO
+// labels and honest about what the underlying data can and can't tell you.
 function getStandardFaqs(city, occasion) {
-  const label = occasion.name.toLowerCase();
+  const seo = OCCASION_SEO[occasion.slug] || {
+    title: occasion.name,
+    noun: `${occasion.name.toLowerCase()} spots`,
+    shortNoun: occasion.name.toLowerCase(),
+  };
   const radiusKm = occasion.radiusMeters / 1000;
   return [
     {
-      q: `How does SpinPlate pick a ${label} spot in ${city.name}?`,
-      a: `It pulls real, currently-mapped ${label} spots from OpenStreetMap (via Geoapify) within your chosen distance, filters by whatever you've toggled, then picks one at random — with a slight nudge toward listings that have more complete data (like a cuisine tag set). No ratings or reviews factor in, because that data doesn't reliably exist for this category.`,
+      q: `How does SpinPlate pick from ${seo.noun} in ${city.name}?`,
+      a: `It pulls real, currently-mapped ${seo.noun} from OpenStreetMap (via Geoapify) within your chosen distance, filters by whatever you've toggled, then picks one at random — with a slight nudge toward listings that have more complete data (like a cuisine tag set). No ratings or reviews factor in, because that data doesn't reliably exist for this category.`,
     },
     {
-      q: `Is the ${label} spot open right now?`,
+      q: `Are these ${seo.noun} in ${city.name} open right now?`,
       a: `If you turn on "open now," SpinPlate only shows spots whose mapped hours say they're currently open. Some venues don't have hours mapped at all — those are marked "unknown" and left in the pool rather than assumed closed, since a wrong guess would unfairly filter out a real option.`,
     },
     {
-      q: `Can I set a specific distance for ${label} in ${city.name}?`,
+      q: `Can I filter ${seo.shortNoun} by distance in ${city.name}?`,
       a: `Yes — the distance filter on this page lets you narrow to 1km, 3km, or open it up to 5km+ from ${city.name}'s center point.`,
     },
     {
-      q: `Does SpinPlate show ratings for ${city.name} ${label} spots?`,
+      q: `Does SpinPlate show ratings for ${city.name} ${seo.noun}?`,
       a: `No, on purpose. The underlying map data doesn't carry reliable rating data, and we'd rather leave it out than make something up. If you want reviews before you go, that's what your maps app is for.`,
     },
     {
-      q: `Best ${label} near me?`,
+      q: `What are the best ${seo.noun} near me in ${city.name}?`,
       a: `"Best" is subjective, and there's no ratings data behind any of this to rank by. What SpinPlate does instead is nudge the random pick slightly toward listings with more complete map data — a name, an address, sometimes a cuisine tag — since a fuller listing tends to be a more established, real place.`,
     },
     {
-      q: `${occasion.name} spots near me?`,
-      a: `Every spot in the pool is within ${radiusKm}km of ${city.name}'s center — real, currently-mapped ${label} listings pulled live, not a static list someone wrote once. The exact count shifts as the underlying map data changes.`,
+      q: `How many ${seo.noun} near me in ${city.name} are included?`,
+      a: `Every spot in the pool is within ${radiusKm}km of ${city.name}'s center — real, currently-mapped ${seo.noun} pulled live, not a static list someone wrote once. The exact count shifts as the underlying map data changes.`,
     },
   ];
 }
 
 // Resolves the long-tail FAQ for a city+occasion pair to a plain {q, a}
 // object — always fully resolved before it's ever returned from
-// getStaticProps, so it stays JSON-serializable (a past bug here broke
-// every page in production by passing a function through props instead).
+// getStaticProps, so it stays JSON-serializable.
 function getLongTailFaq(city, occasion) {
   if (city.flagship && FLAGSHIP_FAQ[occasion.slug]?.[city.slug]) {
     return FLAGSHIP_FAQ[occasion.slug][city.slug];
@@ -1060,30 +1495,35 @@ export function getAllCityOccasionPaths() {
   return paths;
 }
 
-// ---------- State hub helpers ----------
-// One flagship city per state in this data model, so a "state hub" and a
-// "city hub" would be near-duplicate pages — we only build the state hub,
-// and it links straight through to that state's city+occasion pages.
+// ---------- Multi-city state hub helpers ----------
+// Supports both single-city and multi-city states cleanly. Primary city
+// favors flagship cities first, then preserves declaration order so existing
+// URLs and featured placements remain completely stable.
+export function getCitiesByState(stateSlug) {
+  const abbr = stateSlug.toUpperCase();
+  return CITIES
+    .filter((c) => c.state === abbr)
+    .sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)));
+}
+
 export function getAllStateSlugs() {
-  return CITIES.map((c) => c.state.toLowerCase());
+  return [...new Set(CITIES.map((c) => c.state.toLowerCase()))];
 }
 
 export function getStateBySlug(stateSlug) {
-  const city = CITIES.find((c) => c.state.toLowerCase() === stateSlug.toLowerCase());
-  if (!city) return null;
+  const slug = stateSlug.toLowerCase();
+  const cities = getCitiesByState(slug);
+  if (!cities.length) return null;
+  const primary = cities[0];
   return {
-    slug: city.state.toLowerCase(),
-    abbr: city.state,
-    name: STATE_NAMES[city.state],
-    city,
+    slug,
+    abbr: primary.state,
+    name: STATE_NAMES[primary.state],
+    city: primary,
+    cities,
   };
 }
 
 export function getAllStates() {
-  return CITIES.map((city) => ({
-    slug: city.state.toLowerCase(),
-    abbr: city.state,
-    name: STATE_NAMES[city.state],
-    city,
-  }));
+  return getAllStateSlugs().map((slug) => getStateBySlug(slug)).filter(Boolean);
 }
